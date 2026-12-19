@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPOSITORY          # ← replace with the personal site repository, e.g. your-user/khadija-zainab-site
+  repo: khadijazainab421-Datascientist/khadija-zainab-site
   branch: main
   # base_url: https://YOUR-SITE.netlify.app   # only needed if you are not hosting on Netlify
 

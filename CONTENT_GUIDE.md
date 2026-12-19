@@ -28,8 +28,9 @@ rebuilds the site (about a minute).
 
 ### One-time setup (on Netlify, free)
 
-1. In `public/admin/config.yml`, replace `OWNER/REPOSITORY` with your repository
-   (for example `your-github-user/khadija-zainab-site`). Commit the change.
+1. `public/admin/config.yml` already points at
+   `khadijazainab421-Datascientist/khadija-zainab-site`. If you ever rename or move the
+   repository, update the `repo:` line there and commit the change.
 2. On GitHub, open **Settings → Developer settings → OAuth Apps → New OAuth App**:
    - Homepage URL: your site address (e.g. `https://khadija-zainab.netlify.app`)
    - Authorization callback URL: `https://api.netlify.com/auth/done`
