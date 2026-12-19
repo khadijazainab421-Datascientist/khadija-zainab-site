@@ -31,7 +31,8 @@ export function Footer() {
             <h2>Work</h2>
             <ul>
               <li><Link href="/projects/">Projects</Link></li>
-              <li><Link href="/about/">About</Link></li>
+              <li><Link href="/about/founder/">About the founder</Link></li>
+              <li><Link href="/about/vynex/">What is Vynex?</Link></li>
               <li><Link href="/certifications/">Certifications</Link></li>
               <li><Link href="/contact/">Contact</Link></li>
             </ul>

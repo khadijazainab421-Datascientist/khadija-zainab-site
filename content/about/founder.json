@@ -1,0 +1,183 @@
+{
+  "_note": "The About the Founder page reads this file. Edit through /admin or by hand. Leave a field empty rather than guessing; empty fields are hidden or shown as 'to be added'. Photo: upload to public/images/about/ and set photo.src to its path, e.g. /images/about/khadija.jpg.",
+  "name": "Khadija Zainab",
+  "photo": {
+    "src": "",
+    "alt": "Khadija Zainab, founder of Vynex"
+  },
+  "founderTitle": "Founder of Vynex",
+  "academic": "BS Data Science student · Virtual University of Pakistan",
+  "interests": [
+    "Data Science",
+    "Cybersecurity",
+    "Technology"
+  ],
+  "headline": "The founder of Vynex, *in-between* data and security.",
+  "intro": "I study data science, build machine-learning and security projects, and founded Vynex, a hosting company based in Pakistan. Two questions drive most of my work: what is this data really saying, and how could this system be misused?",
+  "education": [
+    {
+      "degree": "BS Data Science",
+      "institution": "Virtual University of Pakistan",
+      "start": "2024-09",
+      "end": "2028-09",
+      "status": "In progress",
+      "note": "Expected to finish in September 2028."
+    }
+  ],
+  "achievements": [],
+  "exploring": [
+    {
+      "area": "Machine learning",
+      "detail": "Classification and regression with scikit-learn, and how to validate a model honestly.",
+      "evidence": [
+        "customer-churn-prediction",
+        "house-price-prediction",
+        "phishing-email-detector"
+      ]
+    },
+    {
+      "area": "Data analysis",
+      "detail": "Cleaning, exploring and summarising data with Python, Pandas and SQL.",
+      "evidence": [
+        "sales-data-analysis",
+        "sql-sales-analysis"
+      ]
+    },
+    {
+      "area": "Business intelligence",
+      "detail": "Data models, DAX measures and interactive Power BI reports.",
+      "evidence": [
+        "sales-performance-dashboard",
+        "sales-dashboard-powerbi"
+      ]
+    },
+    {
+      "area": "Security analytics",
+      "detail": "Detecting phishing and attack traffic with machine learning, and checking website security configuration.",
+      "evidence": [
+        "network-intrusion-detection",
+        "phishing-email-detector",
+        "cybershield"
+      ]
+    }
+  ],
+  "skillMap": [
+    {
+      "name": "Python",
+      "level": "practice",
+      "group": "data",
+      "evidence": [
+        "phishing-email-detector",
+        "network-intrusion-detection",
+        "customer-churn-prediction",
+        "house-price-prediction",
+        "sales-data-analysis"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "practice",
+      "group": "data",
+      "evidence": [
+        "sql-sales-analysis"
+      ]
+    },
+    {
+      "name": "Data analytics",
+      "level": "practice",
+      "group": "data",
+      "evidence": [
+        "sales-data-analysis",
+        "customer-churn-prediction"
+      ]
+    },
+    {
+      "name": "Data visualisation",
+      "level": "practice",
+      "group": "data",
+      "evidence": [
+        "sales-performance-dashboard",
+        "sales-dashboard-powerbi",
+        "sales-data-analysis"
+      ]
+    },
+    {
+      "name": "Machine learning",
+      "level": "practice",
+      "group": "data",
+      "evidence": [
+        "customer-churn-prediction",
+        "house-price-prediction",
+        "phishing-email-detector",
+        "network-intrusion-detection"
+      ]
+    },
+    {
+      "name": "Threat detection",
+      "level": "practice",
+      "group": "security",
+      "evidence": [
+        "network-intrusion-detection",
+        "phishing-email-detector"
+      ]
+    },
+    {
+      "name": "Web security configuration",
+      "level": "practice",
+      "group": "security",
+      "evidence": [
+        "cybershield"
+      ]
+    },
+    {
+      "name": "Web development (Flask)",
+      "level": "practice",
+      "group": "technology",
+      "evidence": [
+        "lifemation-ai"
+      ]
+    },
+    {
+      "name": "Security operations",
+      "level": "learning",
+      "group": "security",
+      "note": "Junior Cybersecurity Analyst Career Path"
+    },
+    {
+      "name": "Linux for security",
+      "level": "learning",
+      "group": "security",
+      "note": "Codio course"
+    },
+    {
+      "name": "Ethical hacking",
+      "level": "learning",
+      "group": "security",
+      "note": "Learn Cards course and CEH"
+    },
+    {
+      "name": "Excel for data analysis",
+      "level": "learning",
+      "group": "data",
+      "note": "Learn Cards course"
+    },
+    {
+      "name": "Agile project management",
+      "level": "learning",
+      "group": "technology",
+      "note": "Course"
+    },
+    {
+      "name": "Model validation",
+      "level": "learning",
+      "group": "data",
+      "note": "Beyond a single train/test split"
+    }
+  ],
+  "journey": {
+    "why": "Vynex's website sets out the aim it was founded with: premium hosting for customers in Pakistan, delivered with a data-driven approach.",
+    "balance": "",
+    "challenges": "",
+    "building": ""
+  }
+}

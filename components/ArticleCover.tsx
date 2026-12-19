@@ -10,8 +10,8 @@ export function ArticleCover({ a, compact = true, strip = true }: { a: ArticleMe
   return (
     <figure style={{ margin: 0, background: "var(--paper)", color: "var(--ink)", position: "relative" }}>
       {strip && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: compact ? ".55rem .8rem .45rem" : ".9rem 1.2rem .7rem", borderBottom: "3px solid var(--ink)", gap: ".6rem" }}>
-        <span style={{ fontWeight: 900, fontSize: compact ? ".8rem" : "1.05rem", textTransform: "uppercase", letterSpacing: "-0.01em" }}>The In-Between</span>
-        <span className="mono" style={{ fontSize: compact ? ".62rem" : ".72rem", whiteSpace: "nowrap" }}>
+        <span style={{ fontWeight: 900, fontSize: compact ? ".8rem" : "clamp(.8rem, 2.6vw, 1.05rem)", textTransform: "uppercase", letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>The In-Between</span>
+        <span className="mono" style={{ fontSize: compact ? ".62rem" : "clamp(.6rem, 1.9vw, .72rem)", whiteSpace: "nowrap" }}>
           Issue {pad(a.issue)} / <span style={{ color: accent === "var(--ink)" ? "var(--ink)" : accent }}>{SECTIONS[a.section].short}</span>
         </span>
       </div>}

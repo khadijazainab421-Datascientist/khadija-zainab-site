@@ -6,10 +6,10 @@ import type { ElementType } from "react";
  *   _word_   → italic serif in blue, no highlight
  *   **word** → signal red
  */
-export function Headline({ text, as: Tag = "h1", className = "display display-l" }: { text: string; as?: ElementType; className?: string }) {
+export function Headline({ text, as: Tag = "h1", className = "display display-l", id }: { text: string; as?: ElementType; className?: string; id?: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|_[^_]+_)/g).filter(Boolean);
   return (
-    <Tag className={className}>
+    <Tag className={className} id={id}>
       {parts.map((p, i) => {
         if (p.startsWith("**")) return <strong key={i}>{p.slice(2, -2)}</strong>;
         if (p.startsWith("*")) return <em key={i}>{p.slice(1, -1)}</em>;

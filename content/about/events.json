@@ -1,0 +1,20 @@
+{
+  "_note": "Events, experiences and places. Add only events you attended and places you visited. Photos: upload to public/images/about/events/ and list their paths with alt text. Dates are optional; leave empty if unsure.",
+  "events": [
+    {
+      "title": "Change Makers Summit",
+      "organiser": "CLC Global",
+      "kind": "Summit",
+      "role": "Part of the CLC Global team",
+      "venue": "University of Lahore",
+      "city": "Lahore",
+      "date": "",
+      "description": "",
+      "photos": []
+    }
+  ],
+  "places": [
+    { "name": "Wah Cantonment", "region": "Punjab, Pakistan", "kind": "Home", "note": "Where I live, study and run Vynex from." },
+    { "name": "University of Lahore", "region": "Lahore, Punjab", "kind": "University visited", "note": "Change Makers Summit with the CLC Global team." }
+  ]
+}

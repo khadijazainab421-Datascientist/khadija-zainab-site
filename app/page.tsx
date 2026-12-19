@@ -65,7 +65,7 @@ export default function Home() {
         <div className="wrap grid grid-4">
           <div className="stat"><b>{projects.length}</b><span>projects documented, from first exercises to a 2,000-test platform</span></div>
           <div className="stat"><b>{articles.length}</b><span>articles across security, data and technology</span></div>
-          <div className="stat"><b>{certifications.length}</b><span>certifications in cybersecurity and Python</span></div>
+          <div className="stat"><b>{certifications.length}</b><span>courses and certifications in security, data and programming</span></div>
           <div className="stat"><b>82,486</b><span>emails analysed by my phishing classifier</span></div>
         </div>
       </section>
@@ -125,7 +125,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="h-certs">
         <div className="wrap" style={{ display: "grid", gap: "2rem" }}>
-          <SectionHead id="h-certs" kicker="Certifications" title="Credentials" href="/certifications/" linkLabel="All certifications" />
+          <SectionHead id="h-certs" kicker="Certifications" title="Credentials" href="/certifications/" linkLabel="All courses & certifications" />
           <CertList only="featured" />
           <div className="rule-of-thumb">
             <span className="mono">Rule of thumb</span>

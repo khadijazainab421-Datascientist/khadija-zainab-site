@@ -153,3 +153,40 @@ data in `lib/data.ts`.
 In `content/certifications.json`, fill in `issuer`, `date`, `credentialId` and
 `url` once you have them from the certificate or credential page. Cards show
 "Credential link to be added" until `url` is set.
+
+## About pages
+
+The About section has three pages: `/about/` (overview), `/about/vynex/` (What is Vynex?)
+and `/about/founder/` (About the Founder). Their content lives in `content/about/`, and each
+file appears in /admin under **About pages**:
+
+| To change… | Edit | In /admin |
+|---|---|---|
+| Your photo, introduction, education, skills map, journey | `content/about/founder.json` | About the Founder |
+| Memberships and community roles | `content/about/memberships.json` | Memberships & community |
+| Events, conferences and places | `content/about/events.json` | Events & places |
+| Books That Shaped My Thinking | `content/about/books.json` | Books |
+| Hobbies and interests | `content/about/hobbies.json` | Hobbies & interests |
+| The Vynex company page | `content/about/vynex.json` | What is Vynex? |
+| Courses and certifications | `content/certifications.json` | Settings → Certifications |
+| Timeline | `content/timeline.json` | Settings → Timeline |
+
+Rules the pages follow:
+
+- **Leave a field empty rather than guess.** Empty roles, dates and descriptions are hidden; empty
+  books and hobbies show a placeholder.
+- **Photograph:** upload it in /admin (About the Founder → Photograph) or put it in
+  `public/images/about/` and set `photo.src`, for example `/images/about/khadija.jpg`.
+  Until then the page shows a "Photo coming soon" frame.
+- **Books:** add only books you've read. A cover image is optional; without one the site draws a
+  typographic cover in the house style.
+- **Courses vs certifications:** set `kind` to `certification` only for a formally issued credential.
+  Everything else is a `course`. Fill in issuer, date, credential ID and link when you have them,
+  and set `verified` to `true` only when a certificate or link confirms the details.
+- **Skills map:** `practice` means the skill appears in a published project (list the project ids
+  in `evidence`); `learning` means you're studying it.
+- **Vynex page:** keep it to facts from vynex.pk or that you confirm. Don't add customer numbers,
+  uptime figures or certifications unless they're verified.
+
+`npm run check:content` checks these files too: valid JSON, required fields, project ids,
+image paths and alt text.

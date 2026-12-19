@@ -37,7 +37,8 @@ export default async function ArticlePage({ params }: PageProps<"/[section]/[slu
   return (
     <article>
       <ReadingProgress />
-      <header className="wrap article-hero">
+      <header className="wrap split-hero">
+        <div className="split-hero__copy">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link> / <Link href={`/${a.section}/`}>{s.label}</Link> / <span aria-current="page">Issue {pad(a.issue)}</span>
         </nav>
@@ -45,12 +46,13 @@ export default async function ArticlePage({ params }: PageProps<"/[section]/[slu
         <Headline text={a.headline} className="display display-l" />
         <p className="serif-lede" style={{ maxWidth: "52ch" }}>{a.description}</p>
         <div className="acard__meta" style={{ fontSize: ".78rem" }}>
-          <span>By <Link href="/about/" style={{ color: "var(--ink)" }}>{site.name}</Link></span>
+          <span>By <Link href="/about/founder/" style={{ color: "var(--ink)" }}>{site.name}</Link></span>
           <time dateTime={a.date}>{formatDate(a.date)}</time>
           {a.updated && a.updated !== a.date && <span>Updated <time dateTime={a.updated}>{formatDate(a.updated)}</time></span>}
           <span>{a.readingMinutes} min read · {a.words.toLocaleString("en-GB")} words</span>
         </div>
-        <div className="article-cover-wrap"><ArticleCover a={a} compact={false} /></div>
+        </div>
+        <div className="art-frame article-cover-wrap"><ArticleCover a={a} compact={false} /></div>
       </header>
 
       <div className="wrap article-layout">

@@ -21,7 +21,8 @@ export default function SeriesPage() {
 
   return (
     <article>
-      <header className="wrap article-hero">
+      <header className="wrap split-hero">
+        <div className="split-hero__copy">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link> / <span aria-current="page">{site.series}</span>
         </nav>
@@ -32,11 +33,12 @@ export default function SeriesPage() {
           per issue, explained with a graphic you can read in a minute and an article you can keep.
         </p>
         <div className="acard__meta" style={{ fontSize: ".78rem" }}>
-          <span>By <Link href="/about/" style={{ color: "var(--ink)" }}>{site.name}</Link></span>
+          <span>By <Link href="/about/founder/" style={{ color: "var(--ink)" }}>{site.name}</Link></span>
           <span>{issues.length} issues</span>
           {counts.map((c) => <span key={c.id}>{c.n} {c.label}</span>)}
         </div>
-        {first && <div className="article-cover-wrap"><ArticleCover a={first} compact={false} /></div>}
+        </div>
+        {first && <div className="art-frame article-cover-wrap"><ArticleCover a={first} compact={false} /></div>}
       </header>
 
       <div className="wrap" style={{ paddingBottom: "4rem" }}>

@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: u("/"), lastModified: latest, changeFrequency: "weekly", priority: 1 },
     { url: u("/about/"), changeFrequency: "monthly", priority: 0.8 },
+    { url: u("/about/founder/"), changeFrequency: "monthly", priority: 0.8 },
+    { url: u("/about/vynex/"), changeFrequency: "monthly", priority: 0.7 },
     { url: u("/projects/"), changeFrequency: "monthly", priority: 0.9 },
     { url: u("/the-in-between/"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: u("/articles/"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },

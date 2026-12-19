@@ -333,10 +333,18 @@ export async function getProject(slug: string): Promise<Project | null> {
 /* ------------------------------------------------------------------ profile data */
 
 export interface Certification {
-  name: string; issuer: string; date: string; credentialId: string; url: string;
+  name: string;
+  /** "certification": a formally issued credential. "course": a course or training programme. */
+  kind: "certification" | "course";
+  issuer: string; date: string; credentialId: string; url: string;
   area: string; verified: boolean; featured: boolean;
+  /** Where the entry comes from, e.g. "LinkedIn". Shown until issuer and date are filled in. */
+  source?: string;
 }
+/** Every entry, certifications and courses together. */
 export const certifications = certJson.certifications as Certification[];
+export const credentials = certifications.filter((c) => c.kind === "certification");
+export const courses = certifications.filter((c) => c.kind === "course");
 
 export interface SkillGroup { id: string; label: string; skills: { name: string; evidence: string[]; note?: string }[] }
 export const skillGroups = skillsJson.groups as SkillGroup[];

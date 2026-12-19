@@ -34,35 +34,53 @@ export function SkillGrid() {
 }
 
 function Seal({ c, i }: { c: Certification; i: number }) {
-  const fill = c.area === "cybersecurity" ? "var(--red)" : "var(--blue)";
+  const fill = c.area === "cybersecurity" ? "var(--red)" : c.area === "data" || c.area === "programming" ? "var(--blue)" : "var(--card)";
+  const text = fill === "var(--blue)" ? "var(--paper)" : "var(--ink)";
+  const n = String(i + 1).padStart(2, "0");
+  // A square seal marks a certification, a round one a course, so the two read apart at a glance.
   return (
     <svg className="cert__seal" viewBox="0 0 64 64" aria-hidden>
-      <rect x="6" y="6" width="54" height="54" fill="var(--ink)" />
-      <rect x="2" y="2" width="54" height="54" fill={fill} stroke="var(--ink)" strokeWidth="3" />
-      <text x="29" y="40" textAnchor="middle" fontFamily="var(--f-display)" fontWeight="900" fontSize="24" fill={c.area === "cybersecurity" ? "var(--ink)" : "var(--paper)"}>{String(i + 1).padStart(2, "0")}</text>
+      {c.kind === "course" ? (
+        <>
+          <circle cx="33" cy="33" r="27" fill="var(--ink)" />
+          <circle cx="29" cy="29" r="27" fill={fill} stroke="var(--ink)" strokeWidth="3" />
+        </>
+      ) : (
+        <>
+          <rect x="6" y="6" width="54" height="54" fill="var(--ink)" />
+          <rect x="2" y="2" width="54" height="54" fill={fill} stroke="var(--ink)" strokeWidth="3" />
+        </>
+      )}
+      <text x="29" y="38" textAnchor="middle" fontFamily="var(--f-display)" fontWeight="900" fontSize="22" fill={text}>{n}</text>
     </svg>
   );
 }
 
-export function CertList({ only }: { only?: "featured" }) {
-  const list = only ? certifications.filter((c) => c.featured) : certifications;
+const KIND_LABEL = { certification: "Certification", course: "Course" } as const;
+
+export function CertList({ only, kind }: { only?: "featured"; kind?: Certification["kind"] }) {
+  const list = certifications.filter((c) => (!only || c.featured) && (!kind || c.kind === kind));
   return (
     <div className="grid grid-3">
-      {list.map((c, i) => (
-        <article key={c.name} className="cert">
-          <Seal c={c} i={i} />
-          <div>
-            <h3>{c.name}</h3>
-            <p>{[c.issuer, c.date].filter(Boolean).join(" · ") || "Listed on LinkedIn"}</p>
-            {c.credentialId && <p>ID {c.credentialId}</p>}
-            {c.url ? (
-              <p style={{ marginTop: ".5rem" }}><a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>Verify credential →</a></p>
-            ) : (
-              <p style={{ marginTop: ".5rem", fontStyle: "italic", textTransform: "none", fontFamily: "var(--f-serif)", fontSize: ".9rem" }}>Credential link to be added</p>
-            )}
-          </div>
-        </article>
-      ))}
+      {list.map((c, i) => {
+        const origin = [c.issuer, c.date].filter(Boolean).join(" · ");
+        return (
+          <article key={c.name} className={`cert cert--${c.kind}`}>
+            <Seal c={c} i={i} />
+            <div>
+              <span className={`cert__kind cert__kind--${c.kind}`}>{KIND_LABEL[c.kind]}</span>
+              <h3>{c.name}</h3>
+              <p>{origin || (c.source ? `Listed on ${c.source}` : "")}</p>
+              {c.credentialId && <p>ID {c.credentialId}</p>}
+              {c.url ? (
+                <p style={{ marginTop: ".5rem" }}><a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>Verify credential →</a></p>
+              ) : (
+                <p className="cert__pending">{c.kind === "course" ? (c.date ? "Certificate link to be added" : "Completion details to be added") : "Credential link to be added"}</p>
+              )}
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }

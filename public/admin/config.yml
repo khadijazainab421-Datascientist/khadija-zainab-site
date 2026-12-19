@@ -148,6 +148,7 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Publication name, name: publication, widget: string }
+          - { label: Series name, name: series, widget: string }
           - { label: Site URL, name: url, widget: string }
           - { label: Short role line, name: role, widget: string }
           - { label: "Home headline (*word* = highlight)", name: headline, widget: string }
@@ -178,13 +179,15 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Issuing organisation, name: issuer, widget: string, required: false }
+              - { label: Type, name: kind, widget: select, options: [{ label: "Certification (formally issued)", value: certification }, { label: "Course or training", value: course }], default: course }
+              - { label: Issuing organisation or provider, name: issuer, widget: string, required: false }
               - { label: Completion date (e.g. June 2026), name: date, widget: string, required: false }
               - { label: Credential ID, name: credentialId, widget: string, required: false }
               - { label: Verification URL, name: url, widget: string, required: false }
-              - { label: Area, name: area, widget: select, options: [cybersecurity, programming, data, cloud, other] }
+              - { label: Area, name: area, widget: select, options: [cybersecurity, programming, data, cloud, management, other] }
               - { label: Verified details, name: verified, widget: boolean, default: false }
-              - { label: Show on home page, name: featured, widget: boolean, default: true }
+              - { label: Show on home page, name: featured, widget: boolean, default: false }
+              - { label: Source (shown until issuer and date are added), name: source, widget: string, required: false }
       - name: skills
         label: Skills
         file: content/skills.json
@@ -217,6 +220,220 @@ collections:
             fields:
               - { label: When, name: when, widget: string }
               - { label: Title, name: title, widget: string }
-              - { label: Kind, name: kind, widget: select, options: [project, education, work] }
+              - { label: Kind, name: kind, widget: select, options: [project, education, work, venture] }
               - { label: Text, name: text, widget: text }
               - { label: Link, name: link, widget: string, required: false }
+
+  # ---------------------------------------------------------------- About pages
+  - name: about
+    label: About pages
+    files:
+      - name: founder
+        label: About the Founder
+        file: content/about/founder.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - { label: Name, name: name, widget: string }
+          - label: Photograph
+            name: photo
+            widget: object
+            fields:
+              - { label: Photo, name: src, widget: image, required: false }
+              - { label: Alt text, name: alt, widget: string }
+          - { label: Founder title, name: founderTitle, widget: string }
+          - { label: Academic line, name: academic, widget: string }
+          - { label: Interests (shown as tags), name: interests, widget: list }
+          - { label: "Hero line (*word* = highlight)", name: headline, widget: string }
+          - { label: Short introduction, name: intro, widget: text }
+          - label: Education
+            name: education
+            widget: list
+            summary: "{{fields.degree}} · {{fields.institution}}"
+            fields:
+              - { label: Degree, name: degree, widget: string }
+              - { label: Institution, name: institution, widget: string }
+              - { label: Start (YYYY-MM), name: start, widget: string }
+              - { label: End or expected end (YYYY-MM), name: end, widget: string }
+              - { label: Status, name: status, widget: string }
+              - { label: Note, name: note, widget: string, required: false }
+          - label: Academic achievements (verified only)
+            name: achievements
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: detail, widget: string, required: false }
+              - { label: Date, name: date, widget: string, required: false }
+          - label: Areas I'm exploring
+            name: exploring
+            widget: list
+            summary: "{{fields.area}}"
+            fields:
+              - { label: Area, name: area, widget: string }
+              - { label: Detail, name: detail, widget: text }
+              - { label: Project ids, name: evidence, widget: list, required: false }
+          - label: Skills map
+            name: skillMap
+            widget: list
+            summary: "{{fields.name}} · {{fields.level}}"
+            fields:
+              - { label: Skill, name: name, widget: string }
+              - { label: Level, name: level, widget: select, options: [{ label: "In practice (used in a project)", value: practice }, { label: "Learning", value: learning }] }
+              - { label: Area, name: group, widget: select, options: [data, security, technology] }
+              - { label: Project ids, name: evidence, widget: list, required: false }
+              - { label: Note, name: note, widget: string, required: false }
+          - label: Journey
+            name: journey
+            widget: object
+            fields:
+              - { label: Why I started Vynex, name: why, widget: text }
+              - { label: Balancing study and business, name: balance, widget: text, required: false }
+              - { label: Challenges and lessons, name: challenges, widget: text, required: false }
+              - { label: What I like to build, name: building, widget: text, required: false }
+      - name: memberships
+        label: Memberships & community
+        file: content/about/memberships.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Organisations
+            name: organisations
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Short name (2–4 letters), name: short, widget: string }
+              - { label: Kind, name: kind, widget: string }
+              - { label: Membership, name: membership, widget: string }
+              - { label: Highlights, name: highlights, widget: list }
+              - { label: Role (confirmed title only), name: role, widget: string, required: false }
+              - { label: Since, name: since, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: Website, name: url, widget: string, required: false }
+              - { label: Colour, name: accent, widget: select, options: [red, blue, ink] }
+      - name: events
+        label: Events & places
+        file: content/about/events.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Events
+            name: events
+            widget: list
+            summary: "{{fields.title}} · {{fields.city}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Organiser, name: organiser, widget: string, required: false }
+              - { label: Kind (summit, conference, visit…), name: kind, widget: string }
+              - { label: My role, name: role, widget: string, required: false }
+              - { label: Venue, name: venue, widget: string, required: false }
+              - { label: City, name: city, widget: string }
+              - { label: Date (YYYY-MM), name: date, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - label: Photos
+                name: photos
+                widget: list
+                required: false
+                fields:
+                  - { label: Photo, name: src, widget: image }
+                  - { label: Alt text, name: alt, widget: string }
+          - label: Places
+            name: places
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Region, name: region, widget: string }
+              - { label: Kind (home, university visited, city…), name: kind, widget: string }
+              - { label: Note, name: note, widget: string, required: false }
+      - name: books
+        label: Books
+        file: content/about/books.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Books
+            name: books
+            widget: list
+            summary: "{{fields.title}} · {{fields.author}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Author, name: author, widget: string }
+              - { label: Cover image (optional), name: cover, widget: image, required: false }
+              - { label: Year read (optional), name: read, widget: string, required: false }
+              - { label: Summary in my own words, name: summary, widget: text }
+              - { label: Key lessons, name: lessons, widget: list }
+              - { label: Why it mattered to me, name: meaning, widget: text }
+      - name: hobbies
+        label: Hobbies & interests
+        file: content/about/hobbies.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Hobbies
+            name: hobbies
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Icon, name: icon, widget: select, options: [book, code, map, people, camera, pen, music, globe, spark] }
+              - { label: A sentence or two, name: text, widget: text }
+      - name: vynex
+        label: What is Vynex?
+        file: content/about/vynex.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Source
+            name: source
+            widget: object
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+              - { label: Reviewed on (YYYY-MM-DD), name: reviewed, widget: string }
+          - { label: Opening paragraph, name: lede, widget: text }
+          - { label: Key facts, name: facts, widget: list, fields: [{ label: Label, name: label, widget: string }, { label: Value, name: value, widget: string }] }
+          - { label: What Vynex is (paragraphs), name: what, widget: list, field: { label: Paragraph, name: p, widget: text } }
+          - label: Why Vynex was established
+            name: why
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: text }
+              - { label: Quote, name: quote, widget: text }
+              - { label: Quote source, name: quoteSource, widget: string }
+          - { label: Vision, name: vision, widget: text }
+          - { label: Mission, name: mission, widget: text }
+          - { label: Promise, name: promise, widget: text }
+          - label: Services
+            name: services
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Id, name: id, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Tag, name: tag, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Points, name: points, widget: list }
+              - { label: Link, name: url, widget: string }
+          - { label: Server locations, name: locations, widget: list }
+          - label: E-commerce
+            name: ecommerce
+            widget: object
+            fields:
+              - { label: Summary, name: summary, widget: text }
+              - { label: Platforms, name: platforms, widget: list }
+              - { label: Payment gateways, name: payments, widget: list }
+              - { label: Points, name: points, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+              - { label: Link, name: url, widget: string }
+          - label: Infrastructure & support
+            name: approach
+            widget: object
+            fields:
+              - { label: Summary, name: summary, widget: text }
+              - { label: Steps, name: steps, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+              - { label: Principles, name: principles, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - { label: Values, name: values, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - { label: Tagline, name: tagline, widget: string }
+          - label: Future
+            name: future
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: text }
+              - { label: Plans (confirmed only), name: plans, widget: list, required: false, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - { label: Founder connection, name: connection, widget: text }

@@ -30,8 +30,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article>
       <div className="wrap">
-        <div className="proj-hero">
-          <div style={{ display: "grid", gap: "1.1rem" }}>
+        <div className="split-hero">
+          <div className="split-hero__copy">
             <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/projects/">Projects</Link> / <span aria-current="page">{p.title}</span></nav>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
               <span className="kicker">{p.categories.map((c) => PROJECT_CATEGORIES[c]).join(" · ")}</span>
@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               {p.demo && <a className="btn btn--blue" href={p.demo} target="_blank" rel="noopener noreferrer">Live demo <Icon.arrow /></a>}
             </div>
           </div>
-          <div className="proj-visual"><Motif motif={p.visual} /></div>
+          <div className="art-frame"><Motif motif={p.visual} /></div>
         </div>
 
         <dl className="facts">

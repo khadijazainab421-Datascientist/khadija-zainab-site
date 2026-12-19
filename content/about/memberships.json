@@ -1,0 +1,41 @@
+{
+  "_note": "Organisations, memberships and community involvement on the About the Founder page. Only add titles, dates and responsibilities you have confirmed. Empty fields are not shown.",
+  "organisations": [
+    {
+      "name": "Volunteer Force Pakistan",
+      "short": "VFP",
+      "kind": "Volunteer organisation",
+      "membership": "Official member",
+      "highlights": ["Part of the global team", "Involved in leadership activities"],
+      "role": "",
+      "since": "",
+      "description": "",
+      "url": "",
+      "accent": "red"
+    },
+    {
+      "name": "Youth Council Pakistan",
+      "short": "YCP",
+      "kind": "Youth and community engagement",
+      "membership": "Official member",
+      "highlights": ["Community and youth engagement"],
+      "role": "",
+      "since": "",
+      "description": "",
+      "url": "",
+      "accent": "blue"
+    },
+    {
+      "name": "CLC Global",
+      "short": "CLC",
+      "kind": "Change Makers Summit",
+      "membership": "Team member at the summit",
+      "highlights": ["Visited CLC Global", "Part of the CLC Global team at the Change Makers Summit, University of Lahore"],
+      "role": "",
+      "since": "",
+      "description": "",
+      "url": "",
+      "accent": "ink"
+    }
+  ]
+}

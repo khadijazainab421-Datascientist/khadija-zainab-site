@@ -1,35 +1,113 @@
 {
-  "_note": "Edit through /admin or by hand. Set verified to true only when a credential link or certificate confirms the details.",
+  "_note": "Edit through /admin or by hand. kind is 'certification' for a formally issued credential and 'course' for a course or training programme. Leave issuer, date, credentialId and url empty until you have them; set verified to true only when a certificate or credential link confirms the details.",
   "certifications": [
     {
       "name": "Junior Cybersecurity Analyst Career Path",
+      "kind": "certification",
       "issuer": "",
       "date": "",
       "credentialId": "",
       "url": "",
       "area": "cybersecurity",
       "verified": false,
-      "featured": true
+      "featured": true,
+      "source": "LinkedIn"
     },
     {
       "name": "Introduction to Cybersecurity",
+      "kind": "certification",
       "issuer": "",
       "date": "",
       "credentialId": "",
       "url": "",
       "area": "cybersecurity",
       "verified": false,
-      "featured": true
+      "featured": true,
+      "source": "LinkedIn"
     },
     {
       "name": "Python Essentials 2",
+      "kind": "certification",
       "issuer": "",
       "date": "",
       "credentialId": "",
       "url": "",
       "area": "programming",
       "verified": false,
-      "featured": true
+      "featured": true,
+      "source": "LinkedIn"
+    },
+    {
+      "name": "Linux for Security Experts",
+      "kind": "course",
+      "issuer": "Codio",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "cybersecurity",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
+    },
+    {
+      "name": "Data Analyst Course",
+      "kind": "course",
+      "issuer": "IDM",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "data",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
+    },
+    {
+      "name": "Ethical Hacking Fundamentals",
+      "kind": "course",
+      "issuer": "Learn Cards",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "cybersecurity",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
+    },
+    {
+      "name": "Excel for Data Analysis",
+      "kind": "course",
+      "issuer": "Learn Cards",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "data",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
+    },
+    {
+      "name": "Agile Project Management",
+      "kind": "course",
+      "issuer": "",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "management",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
+    },
+    {
+      "name": "CEH",
+      "kind": "course",
+      "issuer": "Government of Pakistan",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "cybersecurity",
+      "verified": false,
+      "featured": false,
+      "source": "Added by Khadija"
     }
   ]
 }

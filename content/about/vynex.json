@@ -1,0 +1,85 @@
+{
+  "_note": "The What is Vynex? page reads this file. Everything here comes from vynex.pk or from Khadija. Do not add customer numbers, uptime figures, certifications or other claims unless they are confirmed.",
+  "source": { "label": "vynex.pk", "url": "https://www.vynex.pk", "reviewed": "2026-12-19" },
+  "lede": "Vynex is a hosting and cloud infrastructure company I founded in 2023. It runs virtual private servers, Windows remote desktop servers, dedicated servers, business email and SSL, with technical support from a team based in Pakistan.",
+  "facts": [
+    { "label": "Founded", "value": "2023" },
+    { "label": "Based in", "value": "Wah Cantt, Pakistan" },
+    { "label": "Core services", "value": "VPS · RDP · Dedicated servers" },
+    { "label": "Support", "value": "WhatsApp and tickets, around the clock" },
+    { "label": "Client area", "value": "my.vynex.pk" }
+  ],
+  "what": [
+    "Vynex rents out servers. A customer picks a plan and a location, and gets a machine they control: Linux with full root access, or Windows with administrator access over remote desktop.",
+    "Around that core sit dedicated servers, colocation, business email, SSL certificates and control panels such as cPanel. Vynex also offers servers with common applications pre-installed, including WordPress-based stores, n8n, Odoo and MetaTrader."
+  ],
+  "why": {
+    "text": "Vynex was founded to provide premium hosting in Pakistan: servers that local businesses can rely on, with support from people in the same country and time zone, and a data-driven approach to running the service.",
+    "quote": "Building Vynex to deliver premium hosting solutions with a data-driven approach.",
+    "quoteSource": "Founder profile, vynex.pk"
+  },
+  "vision": "To become Pakistan's most trusted and innovative cloud hosting provider, empowering businesses with reliable, secure, and high-performance hosting solutions backed by data-driven insights.",
+  "mission": "To deliver exceptional hosting services with enterprise-grade infrastructure, 24/7 local support, and a commitment to innovation and customer satisfaction using modern technology and analytics.",
+  "promise": "We promise reliability, security, and performance with transparent pricing, expert support, and a genuine commitment to our customers' success through continuous improvement and innovation.",
+  "services": [
+    {
+      "id": "vps",
+      "name": "VPS hosting",
+      "tag": "Virtual private servers",
+      "summary": "A slice of a physical server with its own operating system and guaranteed CPU, RAM and storage. Linux or Windows, with full root or administrator access and a dedicated IPv4 address.",
+      "points": ["Linux and Windows VPS", "cPanel VPS for websites", "GPU VPS", "Choice of operating system at no extra cost"],
+      "url": "https://www.vynex.pk/vps-server-hosting"
+    },
+    {
+      "id": "rdp",
+      "name": "RDP hosting",
+      "tag": "Windows remote desktop",
+      "summary": "A Windows server you use like a desktop computer over Remote Desktop: for desktop applications, remote work environments and tools that need to run all day.",
+      "points": ["Windows 10 and Windows 11 RDP", "Windows Server RDP", "Administrator access", "Dedicated IP address"],
+      "url": "https://www.vynex.pk/rdp"
+    }
+  ],
+  "locations": ["Pakistan", "USA", "UK", "Canada", "Germany", "Singapore", "UAE"],
+  "ecommerce": {
+    "summary": "Online stores are a focus. Vynex's e-commerce VPS plans come with a store platform and the web stack already set up, so a shop owner can start selling without building a server from scratch.",
+    "platforms": ["WooCommerce", "Magento", "PrestaShop", "OpenCart"],
+    "payments": ["JazzCash", "EasyPaisa", "PayFast", "Safepay", "Stripe", "PayPal"],
+    "points": [
+      { "title": "Store platform pre-installed", "text": "WooCommerce, Magento, PrestaShop or OpenCart, with Nginx, PHP-FPM and Redis configured." },
+      { "title": "Local payment gateways", "text": "Help connecting Pakistani gateways such as JazzCash and EasyPaisa alongside international ones." },
+      { "title": "Store migration", "text": "Support moving an existing store, with its products, orders, customers and images." },
+      { "title": "Many kinds of store", "text": "Branded shops, multi-vendor marketplaces, digital products and B2B stores." }
+    ],
+    "url": "https://www.vynex.pk/apps/ecommerce"
+  },
+  "approach": {
+    "summary": "Ordering starts with a conversation rather than a checkout form.",
+    "steps": [
+      { "title": "Choose a plan and location", "text": "Pick a server size and the location closest to your customers." },
+      { "title": "Order on WhatsApp", "text": "The plan details arrive pre-filled in a WhatsApp chat with the team." },
+      { "title": "Confirm payment", "text": "Bank transfer, JazzCash, EasyPaisa or card." },
+      { "title": "Server provisioned", "text": "The server is set up once payment is confirmed." },
+      { "title": "Ongoing support", "text": "Help over WhatsApp and support tickets, for local and international customers." }
+    ],
+    "principles": [
+      { "title": "Full control", "text": "Root access on Linux, administrator access on Windows." },
+      { "title": "Dedicated resources", "text": "CPU, RAM and storage allocated to each server." },
+      { "title": "Protection by default", "text": "Firewalled, isolated servers with DDoS protection." },
+      { "title": "Local support", "text": "A technical support team based in Pakistan." }
+    ]
+  },
+  "values": [
+    { "title": "Innovation", "text": "Keep improving the infrastructure and the tools customers use." },
+    { "title": "Security", "text": "Treat customers' data and servers as the first thing to protect." },
+    { "title": "Customer first", "text": "Start every decision from what the customer needs." },
+    { "title": "Performance", "text": "Fast storage and networks, because slow servers cost businesses money." },
+    { "title": "Support", "text": "Real people available to help, day or night." },
+    { "title": "Global reach", "text": "Servers in several countries, supported from Pakistan." }
+  ],
+  "tagline": "Built in Pakistan, serving the world.",
+  "future": {
+    "text": "Vynex's stated vision is to become Pakistan's most trusted and innovative cloud hosting provider. The next chapters of that story will be added here as they happen.",
+    "plans": []
+  },
+  "connection": "I'm a data science student with a strong interest in cybersecurity, and Vynex is where that meets running a real service. Servers people depend on have to be secure, and a hosting business produces data worth understanding, from how servers are used to what customers ask for help with."
+}
