@@ -332,6 +332,7 @@ collections:
               - { label: Date (YYYY-MM-DD or YYYY-MM), name: date, widget: string, required: false }
               - { label: End date for multi-day events, name: endDate, widget: string, required: false }
               - { label: Certificate (upload), name: certificate, widget: file, required: false }
+              - { label: Certificate received (shown when no file is uploaded), name: certificateReceived, widget: boolean, required: false, default: false }
               - { label: Description, name: description, widget: text, required: false }
               - label: Photos
                 name: photos

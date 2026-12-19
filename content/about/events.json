@@ -30,6 +30,7 @@
       "endDate": "",
       "description": "",
       "certificate": "",
+      "certificateReceived": true,
       "photos": []
     }
   ],
@@ -59,7 +60,7 @@
       "note": ""
     },
     {
-      "name": "Panch Peer Rocks",
+      "name": "Panj Peer Rocks",
       "region": "Pakistan",
       "kind": "Landmark",
       "note": ""

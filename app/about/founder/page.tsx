@@ -327,7 +327,11 @@ export default function FounderPage() {
                   {(e.organiser || e.venue) && <p className="mono">{[e.organiser, e.venue].filter(Boolean).join(" · ")}</p>}
                   {e.roles.map((r) => <p key={r} className="event__role">{r}</p>)}
                   {e.description && <p className="body-serif">{e.description}</p>}
-                  {e.certificate && <a className="section-head__link" href={e.certificate} target="_blank" rel="noopener noreferrer">Certificate →</a>}
+                  {e.certificate ? (
+                    <a className="section-head__link" href={e.certificate} target="_blank" rel="noopener noreferrer">Certificate →</a>
+                  ) : (
+                    e.certificateReceived && <p className="mono event__cert">Certificate received</p>
+                  )}
                   {e.photos.length > 0 && (
                     <div className="gallery">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

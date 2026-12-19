@@ -62,26 +62,19 @@ export function CertList({ only, kind }: { only?: "featured"; kind?: Certificati
   const list = certifications.filter((c) => (!only || c.featured) && (!kind || c.kind === kind));
   return (
     <div className="grid grid-3">
-      {list.map((c, i) => {
-        const done = c.status === "completed" ? (c.date ? `Completed ${c.date}` : "Completed") : c.status === "in-progress" ? "In progress" : c.date;
-        const origin = [c.issuer, done].filter(Boolean).join(" · ");
-        return (
-          <article key={c.name} className={`cert cert--${c.kind}`}>
-            <Seal c={c} i={i} />
-            <div>
-              <span className={`cert__kind cert__kind--${c.kind}`}>{KIND_LABEL[c.kind]}</span>
-              <h3>{c.name}</h3>
-              <p>{origin || (c.source ? `Listed on ${c.source}` : "")}</p>
-              {c.credentialId && <p>ID {c.credentialId}</p>}
-              {c.url ? (
-                <p style={{ marginTop: ".5rem" }}><a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>Verify credential →</a></p>
-              ) : (
-                <p className="cert__pending">{c.kind === "course" ? (c.status === "completed" ? "Certificate link to be added" : "Completion to be confirmed") : "Credential link to be added"}</p>
-              )}
-            </div>
-          </article>
-        );
-      })}
+      {list.map((c, i) => (
+        <article key={c.name} className={`cert cert--${c.kind}`}>
+          <Seal c={c} i={i} />
+          <div>
+            <span className={`cert__kind cert__kind--${c.kind}`}>{KIND_LABEL[c.kind]}</span>
+            <h3>{c.name}</h3>
+            {c.issuer && <p>{c.issuer}</p>}
+            {c.url && (
+              <p style={{ marginTop: ".5rem" }}><a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>Verify credential →</a></p>
+            )}
+          </div>
+        </article>
+      ))}
     </div>
   );
 }

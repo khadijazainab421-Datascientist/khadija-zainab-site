@@ -47,7 +47,7 @@ export interface Photo { src: string; alt: string }
 export interface EventItem {
   title: string; organiser: string; kind: string; roles: string[]; venue: string; city: string;
   /** YYYY-MM-DD or YYYY-MM; endDate for events over several days. */
-  date: string; endDate?: string; description: string; certificate?: string; photos: Photo[];
+  date: string; endDate?: string; description: string; certificate?: string; certificateReceived?: boolean; photos: Photo[];
 }
 
 export interface Place { name: string; region: string; kind: string; note: string; photo?: Photo }

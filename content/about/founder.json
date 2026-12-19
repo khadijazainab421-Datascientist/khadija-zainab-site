@@ -2,7 +2,7 @@
   "_note": "The About the Founder page reads this file. Edit through /admin or by hand. Leave a field empty rather than guessing; empty fields are hidden or shown as 'to be added'. Photo: upload to public/images/about/ and set photo.src to its path, e.g. /images/about/khadija.jpg.",
   "name": "Khadija Zainab",
   "photo": {
-    "src": "",
+    "src": "/images/about/khadija.jpg",
     "alt": "Khadija Zainab, founder of Vynex"
   },
   "founderTitle": "Founder of Vynex",

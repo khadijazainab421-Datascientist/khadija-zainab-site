@@ -732,6 +732,8 @@ main { display: block; }
 .event__body .mono { margin: 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .event__role { margin: 0; font-weight: 700; }
 .event__role::before { content: "→ "; color: var(--red); }
+.event__cert { margin: .5rem 0 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+.event__cert::before { content: "✓ "; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; margin-top: .4rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--ink); }
 .places { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
