@@ -1,0 +1,14 @@
+// Generated from the project repositories by re-running their own code
+// (scikit-learn 1.10, random_state=42). Values are real results, not illustrations.
+export const housePoints = [[23.6, 29.0], [32.4, 36.0], [13.6, 14.8], [22.8, 25.0], [16.1, 18.8], [20.0, 23.3], [17.8, 17.7], [14.0, 14.3], [19.6, 23.0], [16.8, 20.6], [21.5, 24.9], [18.9, 18.6], [7.0, -6.1], [21.2, 21.8], [18.5, 19.2], [29.8, 26.2], [18.8, 20.6], [10.2, 5.8], [50.0, 40.5], [14.1, 17.6], [25.2, 27.2], [29.1, 30.1], [12.7, 11.3], [22.4, 24.2], [14.2, 17.9], [13.8, 15.8], [20.3, 22.8], [14.9, 14.6], [21.7, 22.4], [18.3, 19.2], [23.1, 22.4], [23.8, 25.2], [15.0, 25.9], [20.8, 17.7], [19.1, 16.8], [19.4, 17.0], [34.7, 31.2], [19.5, 20.1], [24.4, 23.8], [23.4, 24.6], [19.7, 13.9], [28.2, 32.3], [50.0, 42.7], [17.4, 17.3], [22.6, 27.3], [15.1, 17.0], [13.1, 14.1], [24.2, 25.9], [19.9, 20.3], [24.0, 30.0], [18.9, 21.3], [35.4, 34.3], [15.2, 16.0], [26.5, 26.2], [43.5, 39.5], [21.2, 22.6], [18.4, 18.8], [28.5, 32.7], [23.9, 25.1], [18.5, 12.9], [25.0, 22.7], [35.4, 30.5], [31.5, 31.5], [20.2, 15.9], [24.1, 20.2], [20.0, 16.7], [13.1, 20.5], [24.8, 26.0], [30.8, 30.6], [12.7, 11.6], [20.0, 20.5], [23.7, 27.5], [10.8, 11.0], [20.6, 15.7], [20.8, 23.8], [5.0, 6.2], [20.1, 21.6], [48.5, 41.4], [10.9, 18.8], [7.0, 8.9], [20.9, 20.8], [17.2, 13.3], [20.9, 20.7], [9.7, 9.4], [19.4, 23.2], [29.0, 31.9], [16.4, 19.1], [25.0, 25.5], [25.0, 29.0], [17.1, 20.1], [23.2, 25.6], [10.4, 5.7], [19.6, 20.1], [17.2, 15.0], [27.5, 12.5], [23.0, 20.7], [50.0, 24.7], [17.9, -0.2], [9.6, 13.7], [17.2, 16.2], [22.5, 22.3], [21.4, 24.5]] as const;
+export const house = {"mae": 3.19, "r2": 0.67} as const;
+export const churnCounts = {"No": 5174, "Yes": 1869} as const;
+export const churnConfusion = [[940, 96], [187, 186]] as const;
+export const churnByContract = {"Month-to-month": 42.7, "One year": 11.3, "Two year": 2.8} as const;
+export const churnByTenure = {"0-12": 47.4, "13-24": 28.7, "25-48": 20.4, "49-72": 9.5} as const;
+export const nidsImportance = [["backward_packets_per_second", 0.2259], ["total_backward_packets", 0.1842], ["backward_packet_length_mean", 0.1565], ["total_backward_packets_length", 0.1526], ["backward_iat_mean", 0.1216], ["flow_bytes_per_seconds", 0.0632], ["forward_packets_per_second", 0.0293], ["flow_iat_mean", 0.0202]] as const;
+export const nidsLabels = {"DrDoS_DNS": 32797, "BENIGN": 1128} as const;
+export const nidsConfusion = [[219, 0], [0, 6566]] as const;
+export const salesByCategory = {"Office Supplies": 2790258.0, "Technology": 2638265.0, "Furniture": 2406605.0} as const;
+export const salesByYear = {"2011": 1378151.0, "2012": 1681499.0, "2013": 2107021.0, "2014": 2668457.0} as const;
+export const profitByRegion = {"Central": 311404.0, "North": 194598.0, "North Asia": 165578.0, "South": 140356.0, "Central Asia": 132480.0, "Oceania": 121667.0, "West": 108418.0, "East": 91523.0} as const;

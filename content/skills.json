@@ -1,0 +1,196 @@
+{
+  "_note": "Each skill lists the projects where it is used, so every claim on the site points at real work. Project ids are the file names in content/projects. Use \"note\" for skills shown by experience rather than a project.",
+  "groups": [
+    {
+      "id": "data",
+      "label": "Data analysis",
+      "skills": [
+        {
+          "name": "Python",
+          "evidence": [
+            "phishing-email-detector",
+            "network-intrusion-detection",
+            "customer-churn-prediction",
+            "house-price-prediction",
+            "sales-data-analysis"
+          ]
+        },
+        {
+          "name": "Pandas",
+          "evidence": [
+            "sales-data-analysis",
+            "customer-churn-prediction",
+            "network-intrusion-detection"
+          ]
+        },
+        {
+          "name": "Matplotlib",
+          "evidence": [
+            "sales-data-analysis",
+            "customer-churn-prediction"
+          ]
+        },
+        {
+          "name": "SQL · SQLite",
+          "evidence": [
+            "sql-sales-analysis"
+          ]
+        },
+        {
+          "name": "Oracle Database",
+          "evidence": [],
+          "note": "LinkedIn top skill"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "Machine learning",
+      "skills": [
+        {
+          "name": "Scikit-learn",
+          "evidence": [
+            "phishing-email-detector",
+            "network-intrusion-detection",
+            "customer-churn-prediction",
+            "house-price-prediction"
+          ]
+        },
+        {
+          "name": "Logistic regression",
+          "evidence": [
+            "phishing-email-detector",
+            "customer-churn-prediction"
+          ]
+        },
+        {
+          "name": "Random forest",
+          "evidence": [
+            "network-intrusion-detection"
+          ]
+        },
+        {
+          "name": "Linear regression",
+          "evidence": [
+            "house-price-prediction"
+          ]
+        },
+        {
+          "name": "TF-IDF · NLP",
+          "evidence": [
+            "phishing-email-detector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bi",
+      "label": "Business intelligence",
+      "skills": [
+        {
+          "name": "Power BI",
+          "evidence": [
+            "sales-performance-dashboard",
+            "sales-dashboard-powerbi"
+          ]
+        },
+        {
+          "name": "DAX · data modelling",
+          "evidence": [
+            "sales-performance-dashboard"
+          ]
+        },
+        {
+          "name": "KPI design",
+          "evidence": [
+            "sales-performance-dashboard",
+            "sales-dashboard-powerbi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Cybersecurity",
+      "skills": [
+        {
+          "name": "Phishing analysis",
+          "evidence": [
+            "phishing-email-detector"
+          ]
+        },
+        {
+          "name": "Network traffic analysis",
+          "evidence": [
+            "network-intrusion-detection"
+          ]
+        },
+        {
+          "name": "Web security configuration (TLS, headers, DNS)",
+          "evidence": [
+            "cybershield"
+          ]
+        },
+        {
+          "name": "Security analytics",
+          "evidence": [
+            "network-intrusion-detection",
+            "phishing-email-detector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "label": "Web & product",
+      "skills": [
+        {
+          "name": "Flask · Jinja",
+          "evidence": [
+            "lifemation-ai"
+          ]
+        },
+        {
+          "name": "Next.js · TypeScript (AI-assisted)",
+          "evidence": [
+            "cybershield",
+            "ai-social-workspace"
+          ]
+        },
+        {
+          "name": "Git · GitHub",
+          "evidence": [],
+          "note": "every project"
+        }
+      ]
+    },
+    {
+      "id": "professional",
+      "label": "Professional",
+      "skills": [
+        {
+          "name": "Graphic design",
+          "evidence": [],
+          "note": "EdLink, 2022–23"
+        },
+        {
+          "name": "Client consulting",
+          "evidence": [],
+          "note": "Study Abroad Network, 2023–26"
+        },
+        {
+          "name": "Technical writing",
+          "evidence": [],
+          "note": "this publication"
+        },
+        {
+          "name": "Project scoping & review",
+          "evidence": [
+            "cybershield",
+            "ai-social-workspace"
+          ]
+        }
+      ]
+    }
+  ]
+}

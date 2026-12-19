@@ -1,0 +1,35 @@
+{
+  "_note": "Edit through /admin or by hand. Set verified to true only when a credential link or certificate confirms the details.",
+  "certifications": [
+    {
+      "name": "Junior Cybersecurity Analyst Career Path",
+      "issuer": "",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "cybersecurity",
+      "verified": false,
+      "featured": true
+    },
+    {
+      "name": "Introduction to Cybersecurity",
+      "issuer": "",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "cybersecurity",
+      "verified": false,
+      "featured": true
+    },
+    {
+      "name": "Python Essentials 2",
+      "issuer": "",
+      "date": "",
+      "credentialId": "",
+      "url": "",
+      "area": "programming",
+      "verified": false,
+      "featured": true
+    }
+  ]
+}

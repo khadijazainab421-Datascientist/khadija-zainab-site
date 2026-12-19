@@ -1,0 +1,13 @@
+{
+  "_note": "Career and learning timeline shown on the About page. Newest first.",
+  "entries": [
+    { "when": "Dec 2026", "title": "CyberShield Phase 1 complete", "kind": "project", "text": "Website security-configuration scanner: 40 rules, 2,000+ automated tests, written completion report.", "link": "/projects/cybershield/" },
+    { "when": "Nov 2026", "title": "AI social media workspace, phases 1–4", "kind": "project", "text": "Multi-tenant AI SaaS planned in eight phases; two parallel builds compared.", "link": "/projects/ai-social-workspace/" },
+    { "when": "Aug 2026", "title": "Sales Performance Dashboard", "kind": "project", "text": "Power BI report with DAX measures, a data model and interactive slicers.", "link": "/projects/sales-performance-dashboard/" },
+    { "when": "Jun 2026", "title": "A month of projects", "kind": "project", "text": "SQL analysis, Python sales analysis, a first Power BI report, churn and house-price models, intrusion detection and phishing detection, all published on GitHub.", "link": "/projects/" },
+    { "when": "May 2026", "title": "Lifemation AI website", "kind": "project", "text": "Multi-page Flask website with an email contact form, prepared for deployment.", "link": "/projects/lifemation-ai/" },
+    { "when": "Sep 2024", "title": "BS Data Science begins", "kind": "education", "text": "Virtual University of Pakistan, expected to finish in September 2028." },
+    { "when": "Nov 2023 – Jun 2026", "title": "Educational Consultant", "kind": "work", "text": "Study Abroad Network (Pvt) Ltd., Wah Cantonment." },
+    { "when": "Jan 2022 – Oct 2023", "title": "Graphic Designer", "kind": "work", "text": "EdLink Education & Visa Services." }
+  ]
+}

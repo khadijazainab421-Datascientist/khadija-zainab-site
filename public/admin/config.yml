@@ -1,0 +1,222 @@
+# Decap CMS configuration: the browser-based editor at /admin/.
+# Every save is committed to the GitHub repository, and the host rebuilds the site.
+# Setup steps are in CONTENT_GUIDE.md ("Using the online editor").
+
+backend:
+  name: github
+  repo: OWNER/REPOSITORY          # ← replace with the personal site repository, e.g. your-user/khadija-zainab-site
+  branch: main
+  # base_url: https://YOUR-SITE.netlify.app   # only needed if you are not hosting on Netlify
+
+# Drafts go through Draft → In review → Ready before publishing.
+publish_mode: editorial_workflow
+
+site_url: https://khadija-zainab.netlify.app
+display_url: https://khadija-zainab.netlify.app
+logo_url: /icon.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} · {{section}} · {{date}}"
+    sortable_fields: [date, title, section]
+    view_filters:
+      - { label: Cybersecurity, field: section, pattern: cybersecurity }
+      - { label: Data Science, field: section, pattern: data-science }
+      - { label: Technology, field: section, pattern: technology }
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title (for search results and browser tabs), name: title, widget: string }
+      - { label: "Headline (optional styling: *word* = blue highlight, _word_ = blue italic, **word** = red)", name: headline, widget: string, required: false }
+      - { label: Description (1–2 sentences, under 160 characters), name: description, widget: text }
+      - { label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Updated on, name: updated, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: Issue number (leave empty to number automatically), name: issue, widget: number, required: false, value_type: int }
+      - label: Section
+        name: section
+        widget: select
+        options:
+          - { label: Cybersecurity, value: cybersecurity }
+          - { label: Data Science, value: data-science }
+          - { label: Technology & Insights, value: technology }
+      - { label: Tags (lowercase), name: tags, widget: list, allow_add: true }
+      - { label: Featured on the home and section pages, name: featured, widget: boolean, default: false }
+      - { label: Draft (hidden from the live site), name: draft, widget: boolean, default: false }
+      - label: Cover
+        name: cover
+        widget: object
+        fields:
+          - label: Illustration
+            name: motif
+            widget: select
+            options: [inbox, tfidf, table, network, headers, bars, scatter, sql, layers, fallback, phases, matrix, shield]
+            default: layers
+          - { label: Accent colour, name: accent, widget: select, options: [blue, red, ink], default: blue }
+      - { label: Cover image (replaces the illustration), name: coverImage, widget: image, required: false }
+      - { label: Cover image description (alt text), name: coverAlt, widget: string, required: false }
+      - label: Related project
+        name: relatedProject
+        widget: relation
+        collection: projects
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+        required: false
+      - { label: Body, name: body, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} · {{status}}"
+    sortable_fields: [order, title, year]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary (one sentence), name: summary, widget: text }
+      - label: Main category
+        name: category
+        widget: select
+        options: &cats
+          - { label: Cybersecurity, value: cybersecurity }
+          - { label: Machine learning, value: machine-learning }
+          - { label: Data science, value: data-science }
+          - { label: Business intelligence, value: business-intelligence }
+          - { label: AI products, value: ai }
+          - { label: Web development, value: web-development }
+          - { label: Automation, value: automation }
+      - { label: All categories (for filters), name: categories, widget: select, multiple: true, options: *cats }
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - { label: Completed, value: completed }
+          - { label: In progress, value: in-progress }
+          - { label: Learning exercise, value: learning }
+          - { label: Experiment, value: experiment }
+      - { label: Status note, name: statusNote, widget: text, required: false }
+      - { label: Year, name: year, widget: number, value_type: int }
+      - { label: Repository URL, name: repo, widget: string, required: false }
+      - { label: Second repository URL, name: repo2, widget: string, required: false }
+      - { label: Live demo URL, name: demo, widget: string, required: false }
+      - { label: Technologies, name: stack, widget: list }
+      - { label: My role, name: role, widget: string }
+      - { label: My contribution, name: contribution, widget: text }
+      - { label: Problem it addresses, name: problem, widget: text }
+      - { label: Main features, name: features, widget: list }
+      - label: Key numbers
+        name: metrics
+        widget: list
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Value, name: value, widget: string }
+          - { label: Note, name: note, widget: string, required: false }
+      - label: Card illustration
+        name: visual
+        widget: select
+        options: [shield, inbox, network, churn, regression, sales, sql, dashboard, dashboard-light, phases, website, layers, fallback, headers, table, tfidf]
+      - label: Screenshots
+        name: images
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: src, widget: image }
+          - { label: Description (alt text), name: alt, widget: string }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Featured on the home page, name: featured, widget: boolean, default: false }
+      - { label: Order (1 = first), name: order, widget: number, value_type: int }
+      - { label: Details, name: body, widget: markdown }
+
+  - name: settings
+    label: Profile & settings
+    files:
+      - name: site
+        label: Profile and social links
+        file: content/site.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Publication name, name: publication, widget: string }
+          - { label: Site URL, name: url, widget: string }
+          - { label: Short role line, name: role, widget: string }
+          - { label: "Home headline (*word* = highlight)", name: headline, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: SEO description, name: description, widget: text }
+          - { label: Location, name: location, widget: string }
+          - { label: Footer line, name: tagline, widget: string }
+          - { label: Titles, name: titles, widget: list }
+          - { label: Currently learning, name: currentlyLearning, widget: list }
+          - { label: Open to, name: openTo, widget: text }
+          - label: Social links (leave empty to show "soon")
+            name: socials
+            widget: object
+            fields:
+              - { label: LinkedIn (personal profile URL), name: linkedin, widget: string, required: false }
+              - { label: GitHub, name: github, widget: string, required: false }
+              - { label: Email address, name: email, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
+      - name: certifications
+        label: Certifications
+        file: content/certifications.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Certifications
+            name: certifications
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Issuing organisation, name: issuer, widget: string, required: false }
+              - { label: Completion date (e.g. June 2026), name: date, widget: string, required: false }
+              - { label: Credential ID, name: credentialId, widget: string, required: false }
+              - { label: Verification URL, name: url, widget: string, required: false }
+              - { label: Area, name: area, widget: select, options: [cybersecurity, programming, data, cloud, other] }
+              - { label: Verified details, name: verified, widget: boolean, default: false }
+              - { label: Show on home page, name: featured, widget: boolean, default: true }
+      - name: skills
+        label: Skills
+        file: content/skills.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Groups
+            name: groups
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Id, name: id, widget: string }
+              - { label: Label, name: label, widget: string }
+              - label: Skills
+                name: skills
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Skill, name: name, widget: string }
+                  - { label: Project ids that show this skill, name: evidence, widget: list, required: false }
+                  - { label: Note (when no project), name: note, widget: string, required: false }
+      - name: timeline
+        label: Timeline (About page)
+        file: content/timeline.json
+        fields:
+          - { label: Note, name: _note, widget: hidden }
+          - label: Entries
+            name: entries
+            widget: list
+            summary: "{{fields.when}} · {{fields.title}}"
+            fields:
+              - { label: When, name: when, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Kind, name: kind, widget: select, options: [project, education, work] }
+              - { label: Text, name: text, widget: text }
+              - { label: Link, name: link, widget: string, required: false }

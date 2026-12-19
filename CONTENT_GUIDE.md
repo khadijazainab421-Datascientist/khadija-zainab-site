@@ -1,0 +1,154 @@
+# Publishing on The In-Between
+
+Everything on the site comes from the `content/` folder. **You never need to edit
+components to publish.** Add or change a file, and every listing, section page,
+tag page, the search index, the sitemap, the RSS feed and the social share image
+update automatically on the next build.
+
+```
+content/
+  articles/*.md          one file per article
+  projects/*.md          one file per project
+  site.json              name, intro, social links, "currently learning"
+  certifications.json    certifications
+  skills.json            skills and the projects that show them
+  timeline.json          the About page timeline
+public/images/uploads/   images you upload
+```
+
+There are two ways to edit: the **online editor** (no code) or **files on GitHub**.
+
+---
+
+## 1. Using the online editor (`/admin`)
+
+The site includes [Decap CMS](https://decapcms.org), a free, open-source editor. It
+saves every change as a commit in your GitHub repository, and the host then
+rebuilds the site (about a minute).
+
+### One-time setup (on Netlify, free)
+
+1. In `public/admin/config.yml`, replace `OWNER/REPOSITORY` with your repository
+   (for example `your-github-user/khadija-zainab-site`). Commit the change.
+2. On GitHub, open **Settings → Developer settings → OAuth Apps → New OAuth App**:
+   - Homepage URL: your site address (e.g. `https://khadija-zainab.netlify.app`)
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   Copy the **Client ID**, then generate and copy a **Client secret**.
+3. In Netlify, open your site → **Site configuration → Access & security → OAuth →
+   Install provider → GitHub**, and paste the Client ID and secret.
+4. Visit `https://YOUR-SITE/admin/` and choose **Login with GitHub**.
+
+### Writing an article
+
+1. **Articles → New Article.**
+2. Fill in the title, description, section and tags. For the masthead look, use
+   the *Headline* field: `Is that message *real?*` gives the blue highlight,
+   `_beats_` gives blue italics, and `**models.**` gives red.
+3. Choose a cover illustration and accent colour, or upload a cover image.
+4. Write the body. Use **Heading 2** for sections; they become the table of contents.
+5. Click **Save**. The article starts in **Drafts**. Move it to **Ready** and click
+   **Publish** when you're happy with it.
+
+### Other edits
+
+| To… | Go to… |
+|---|---|
+| Change social links or email | Profile & settings → Profile and social links |
+| Add or verify a certification | Profile & settings → Certifications |
+| Add a project | Projects → New Project |
+| Feature an article or project | Tick **Featured** on it |
+| Add a skill | Profile & settings → Skills |
+| Upload a graphic | Any image field, or the **Media** tab |
+
+---
+
+## 2. Editing files directly
+
+Create `content/articles/my-article.md`, or run:
+
+```bash
+npm run new:article -- "My article title" cybersecurity
+```
+
+### Article front matter
+
+```yaml
+---
+title: "When 100% accuracy is a warning sign"            # search results + tab title
+headline: "When **100%** accuracy is a warning sign"       # optional styled headline
+description: "One or two sentences, under 160 characters."
+date: 2027-01-15
+updated: 2027-02-01          # optional
+issue: 12                    # optional, numbered automatically if left out
+section: cybersecurity       # cybersecurity | data-science | technology
+tags: [intrusion detection, machine learning]
+featured: true               # shown first on home and section pages
+draft: false                 # true = hidden from the live site
+cover: { motif: network, accent: red }
+coverImage: /images/uploads/my-cover.png   # optional, replaces the illustration
+coverAlt: "Description of the image"
+relatedProject: network-intrusion-detection  # optional, a file name in content/projects
+---
+```
+
+Cover illustrations (`motif`): `inbox`, `tfidf`, `table`, `network`, `headers`,
+`bars`, `scatter`, `sql`, `layers`, `fallback`, `phases`, `matrix`, `shield`.
+Accents: `blue`, `red`, `ink`.
+
+**Quote any value that contains a colon followed by a space**, for example
+`title: "SQL: the basics"`.
+
+### Building blocks for the body
+
+Standard Markdown works: headings, lists, links, images, tables and code blocks
+with syntax highlighting. These styled blocks match the series graphics:
+
+```html
+<div class="rule-of-thumb"><span class="mono">Rule of thumb</span><p>Never log in from a link.</p></div>
+
+<div class="callout"><span class="mono">If you clicked</span>Change your password on the real site.</div>
+
+<ol class="steps">
+<li><div><b>Sender</b>The domain doesn't match.</div></li>
+<li><div><b>Urgency</b>"Closes TODAY".</div></li>
+</ol>
+
+<div class="compare">
+<div><b>Before</b>…</div>
+<div><b>After</b>…</div>
+</div>
+
+<figure class="fig"><svg viewBox="0 0 640 200">…</svg><figcaption>Caption</figcaption></figure>
+```
+
+Images: put them in `public/images/uploads/` and use
+`![Description](/images/uploads/file.png)`. To embed a video, paste its embed
+`<iframe>` on its own line.
+
+### Check before publishing
+
+```bash
+npm run check:content   # finds YAML mistakes, broken internal links, missing images
+npm run build           # builds the whole site into out/
+```
+
+---
+
+## Projects
+
+Each project is a file in `content/projects/`. Keep these fields honest:
+
+- `status`: `completed`, `in-progress`, `learning` or `experiment`
+- `role` and `contribution`: what *you* did. Say when work was AI-assisted or done with others.
+- `metrics`: only numbers the repository or your own runs can show
+- `visual`: the card illustration (`shield`, `inbox`, `network`, `churn`,
+  `regression`, `sales`, `sql`, `dashboard`, `dashboard-light`, `phases`, `website`, …)
+
+Interactive charts for a project live in `components/ProjectCharts.tsx`, using the
+data in `lib/data.ts`.
+
+## Certifications
+
+In `content/certifications.json`, fill in `issuer`, `date`, `credentialId` and
+`url` once you have them from the certificate or credential page. Cards show
+"Credential link to be added" until `url` is set.
