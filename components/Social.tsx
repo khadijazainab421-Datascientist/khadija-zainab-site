@@ -7,7 +7,7 @@ export function socialHref(key: SocialKey, value: string) {
   return value;
 }
 
-/** Social links from content/site.json. Empty values show as "coming soon" instead of a broken link. */
+/** Social links from content/site.json. Empty values are left out, so an account you don't want to show never appears. */
 export function SocialLinks({ keys = ["linkedin", "github", "email", "instagram", "facebook"] as SocialKey[] }) {
   return (
     <div className="social">
@@ -18,11 +18,7 @@ export function SocialLinks({ keys = ["linkedin", "github", "email", "instagram"
           <a key={k} href={href} target={k === "email" ? undefined : "_blank"} rel={k === "email" ? undefined : "me noopener noreferrer"}>
             <I /> {SOCIAL_LABELS[k]}
           </a>
-        ) : (
-          <span key={k} title="Link coming soon">
-            <I /> {SOCIAL_LABELS[k]} · soon
-          </span>
-        );
+        ) : null;
       })}
     </div>
   );

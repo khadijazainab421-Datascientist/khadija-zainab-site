@@ -1,4 +1,25 @@
 {
   "_note": "Hobbies and personal interests. icon is one of: book, code, map, people, camera, pen, music, globe, spark. Add only what you want to share.",
-  "hobbies": []
+  "hobbies": [
+    {
+      "name": "Reading",
+      "icon": "book",
+      "text": "Books on habits, leadership, people and life. Seven of them are on the shelf above."
+    },
+    {
+      "name": "Travelling",
+      "icon": "map",
+      "text": "Trips across Pakistan, from Lahore and Islamabad to Murree, Kashmir and the Northern Areas."
+    },
+    {
+      "name": "Exploring new places",
+      "icon": "globe",
+      "text": "Hiking trails like the Margalla Hills, and landmarks like Panch Peer Rocks."
+    },
+    {
+      "name": "Exploring technology",
+      "icon": "code",
+      "text": "Learning about different areas of IT, from servers and security to data and AI."
+    }
+  ]
 }

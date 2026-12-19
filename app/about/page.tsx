@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About Khadija Zainab: Data Science student and founder of Vynex",
-  description: "Two connected stories: Vynex, the hosting company Khadija Zainab founded in 2023, and Khadija herself, a BS Data Science student at Virtual University of Pakistan working on machine learning and cybersecurity.",
+  description: "Two connected stories: Vynex, the hosting company Khadija Zainab founded in 2023, and Khadija herself, a Data Science student working across machine learning, cybersecurity and IT infrastructure.",
   path: "/about/",
   type: "profile",
 });
@@ -23,7 +23,7 @@ export default function AboutPage() {
         <span className="kicker">About / {site.name}</span>
         <Headline text="Somewhere *in-between* data and security." className="display display-xl" />
         <p className="serif-lede" style={{ maxWidth: "60ch" }}>
-          I&rsquo;m {founder.name}, a Data Science student at the Virtual University of Pakistan, based in Wah Cantonment, and the founder of Vynex. This part of the site tells two connected stories: the company I started, and the journey behind it.
+          I&rsquo;m {founder.name}, a Data Science student and technology enthusiast based in Wah Cantonment, and the founder of Vynex. This part of the site tells two connected stories: the company I started, and the journey behind it.
         </p>
       </div>
 

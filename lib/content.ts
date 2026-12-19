@@ -337,6 +337,8 @@ export interface Certification {
   /** "certification": a formally issued credential. "course": a course or training programme. */
   kind: "certification" | "course";
   issuer: string; date: string; credentialId: string; url: string;
+  /** "completed", "in-progress", or empty while not yet confirmed. */
+  status?: "completed" | "in-progress" | "";
   area: string; verified: boolean; featured: boolean;
   /** Where the entry comes from, e.g. "LinkedIn". Shown until issuer and date are filled in. */
   source?: string;

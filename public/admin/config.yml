@@ -159,7 +159,7 @@ collections:
           - { label: Titles, name: titles, widget: list }
           - { label: Currently learning, name: currentlyLearning, widget: list }
           - { label: Open to, name: openTo, widget: text }
-          - label: Social links (leave empty to show "soon")
+          - label: Social links (leave empty to hide)
             name: socials
             widget: object
             fields:
@@ -182,6 +182,7 @@ collections:
               - { label: Type, name: kind, widget: select, options: [{ label: "Certification (formally issued)", value: certification }, { label: "Course or training", value: course }], default: course }
               - { label: Issuing organisation or provider, name: issuer, widget: string, required: false }
               - { label: Completion date (e.g. June 2026), name: date, widget: string, required: false }
+              - { label: Status, name: status, widget: select, required: false, options: [{ label: Completed, value: completed }, { label: In progress, value: in-progress }, { label: To be confirmed, value: "" }] }
               - { label: Credential ID, name: credentialId, widget: string, required: false }
               - { label: Verification URL, name: url, widget: string, required: false }
               - { label: Area, name: area, widget: select, options: [cybersecurity, programming, data, cloud, management, other] }
@@ -220,7 +221,7 @@ collections:
             fields:
               - { label: When, name: when, widget: string }
               - { label: Title, name: title, widget: string }
-              - { label: Kind, name: kind, widget: select, options: [project, education, work, venture] }
+              - { label: Kind, name: kind, widget: select, options: [project, education, work, venture, community] }
               - { label: Text, name: text, widget: text }
               - { label: Link, name: link, widget: string, required: false }
 
@@ -263,7 +264,8 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Detail, name: detail, widget: string, required: false }
+              - { label: Detail (e.g. Organiser, Nominated and shortlisted), name: detail, widget: string, required: false }
+              - { label: Kind, name: kind, widget: select, options: [Recognition, Leadership, Nomination, Award] }
               - { label: Date, name: date, widget: string, required: false }
           - label: Areas I'm exploring
             name: exploring
@@ -324,10 +326,12 @@ collections:
               - { label: Title, name: title, widget: string }
               - { label: Organiser, name: organiser, widget: string, required: false }
               - { label: Kind (summit, conference, visit…), name: kind, widget: string }
-              - { label: My role, name: role, widget: string, required: false }
+              - { label: My roles (confirmed only), name: roles, widget: list }
               - { label: Venue, name: venue, widget: string, required: false }
               - { label: City, name: city, widget: string }
-              - { label: Date (YYYY-MM), name: date, widget: string, required: false }
+              - { label: Date (YYYY-MM-DD or YYYY-MM), name: date, widget: string, required: false }
+              - { label: End date for multi-day events, name: endDate, widget: string, required: false }
+              - { label: Certificate (upload), name: certificate, widget: file, required: false }
               - { label: Description, name: description, widget: text, required: false }
               - label: Photos
                 name: photos

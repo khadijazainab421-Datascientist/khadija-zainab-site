@@ -30,7 +30,8 @@ export interface Founder {
   headline: string;
   intro: string;
   education: { degree: string; institution: string; start: string; end: string; status: string; note?: string }[];
-  achievements: { title: string; detail?: string; date?: string }[];
+  /** kind says what it is (Recognition, Leadership, Nomination…), so a nomination is never shown as a win. */
+  achievements: { title: string; detail?: string; kind?: string; date?: string }[];
   exploring: { area: string; detail: string; evidence: string[] }[];
   skillMap: { name: string; level: SkillLevel; group: "data" | "security" | "technology"; evidence?: string[]; note?: string }[];
   journey: { why: string; balance: string; challenges: string; building: string };
@@ -44,8 +45,9 @@ export interface Organisation {
 export interface Photo { src: string; alt: string }
 
 export interface EventItem {
-  title: string; organiser: string; kind: string; role: string; venue: string; city: string;
-  date: string; description: string; photos: Photo[];
+  title: string; organiser: string; kind: string; roles: string[]; venue: string; city: string;
+  /** YYYY-MM-DD or YYYY-MM; endDate for events over several days. */
+  date: string; endDate?: string; description: string; certificate?: string; photos: Photo[];
 }
 
 export interface Place { name: string; region: string; kind: string; note: string; photo?: Photo }
@@ -91,6 +93,16 @@ export function programmeProgress(start: string, end: string, now = new Date()) 
   const pct = total > 0 ? done / total : 0;
   const year = Math.min(Math.floor((now.getTime() - s.getTime()) / (365.25 * 864e5)) + 1, Math.round(total / (365.25 * 864e5)));
   return { pct, year, years: Math.round(total / (365.25 * 864e5)) };
+}
+
+/** "17–19 Nov 2026", "21 Nov 2026" or "Nov 2026" from YYYY-MM(-DD) dates. */
+export function dateRange(start: string, end?: string) {
+  if (!start) return "";
+  const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d.length === 7 ? `${d}-01` : d}T00:00:00Z`).toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
+  const hasDay = start.length === 10;
+  if (!end) return hasDay ? fmt(start, { day: "numeric", month: "short", year: "numeric" }) : fmt(start, { month: "short", year: "numeric" });
+  if (start.slice(0, 7) === end.slice(0, 7) && hasDay) return `${Number(start.slice(8))}–${fmt(end, { day: "numeric", month: "short", year: "numeric" })}`;
+  return `${fmt(start, { day: "numeric", month: "short" })} – ${fmt(end, { day: "numeric", month: "short", year: "numeric" })}`;
 }
 
 export function monthYear(ym: string) {

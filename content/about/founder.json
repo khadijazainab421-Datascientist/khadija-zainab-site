@@ -6,14 +6,14 @@
     "alt": "Khadija Zainab, founder of Vynex"
   },
   "founderTitle": "Founder of Vynex",
-  "academic": "BS Data Science student · Virtual University of Pakistan",
+  "academic": "BS Data Science",
   "interests": [
     "Data Science",
     "Cybersecurity",
     "Technology"
   ],
   "headline": "The founder of Vynex, *in-between* data and security.",
-  "intro": "I study data science, build machine-learning and security projects, and founded Vynex, a hosting company based in Pakistan. Two questions drive most of my work: what is this data really saying, and how could this system be misused?",
+  "intro": "I'm a Data Science student, a technology enthusiast and someone with a strong passion for cybersecurity. I actively explore and work across different areas of technology, particularly data science, cybersecurity, IT infrastructure and emerging technologies. I founded Vynex, a hosting company based in Pakistan, and two questions drive most of my work: what is this data really saying, and how could this system be misused?",
   "education": [
     {
       "degree": "BS Data Science",
@@ -24,7 +24,26 @@
       "note": "Expected to finish in September 2028."
     }
   ],
-  "achievements": [],
+  "achievements": [
+    {
+      "title": "Best Debate Participant",
+      "detail": "Environmental Issues Debate",
+      "kind": "Recognition",
+      "date": ""
+    },
+    {
+      "title": "AI and Data Science Seminar",
+      "detail": "Organiser",
+      "kind": "Leadership",
+      "date": ""
+    },
+    {
+      "title": "Pakistan's Iconic Women CEO Awards 2026",
+      "detail": "Nominated and shortlisted",
+      "kind": "Nomination",
+      "date": "2026"
+    }
+  ],
   "exploring": [
     {
       "area": "Machine learning",
@@ -147,19 +166,19 @@
       "name": "Linux for security",
       "level": "learning",
       "group": "security",
-      "note": "Codio course"
+      "note": "Codio course, completed June 2025"
     },
     {
       "name": "Ethical hacking",
       "level": "learning",
       "group": "security",
-      "note": "Learn Cards course and CEH"
+      "note": "LearnKARTS course and CEH"
     },
     {
       "name": "Excel for data analysis",
       "level": "learning",
       "group": "data",
-      "note": "Learn Cards course"
+      "note": "IBM course"
     },
     {
       "name": "Agile project management",
@@ -175,9 +194,9 @@
     }
   ],
   "journey": {
-    "why": "Vynex's website sets out the aim it was founded with: premium hosting for customers in Pakistan, delivered with a data-driven approach.",
-    "balance": "",
-    "challenges": "",
+    "why": "I started Vynex to provide reliable, high-quality hosting and IT services to the technology community, and to make good server solutions and useful digital products accessible to individuals, developers, entrepreneurs and businesses. My goal isn't simply to sell hosting. I want to help people solve their technical problems, provide dependable infrastructure, and make sure customers get genuine value for the money they invest.",
+    "balance": "I see my education and my business as equally important parts of my personal and professional growth, and I manage them through planning, prioritising and using my time productively. Some weeks it's hard, but I believe consistency and discipline matter more than a perfectly balanced schedule every day. I keep learning through my studies and apply that knowledge in practice through Vynex, and each makes the other better.",
+    "challenges": "Time management has been my biggest challenge, especially alongside academic responsibilities, and I keep finding better ways to organise my priorities. My biggest lesson is that knowledge, skills and opportunities should create value beyond ourselves. Whether we're studying, working or building something of our own, we have a responsibility to contribute to our community. I want people to learn from my journey, benefit from the services I build, and find practical solutions through my work.",
     "building": ""
   }
 }

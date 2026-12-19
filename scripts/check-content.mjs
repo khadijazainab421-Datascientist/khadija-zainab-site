@@ -89,6 +89,8 @@ for (const o of readJson("content/about/memberships.json")?.organisations || [])
 const ev = readJson("content/about/events.json");
 for (const e of ev?.events || []) {
   if (!e.title || !e.city) errors.push(`content/about/events.json: each event needs a title and city`);
+  if (!Array.isArray(e.roles)) errors.push(`content/about/events.json: "${e.title}" roles must be a list`);
+  if (e.certificate && e.certificate.startsWith("/") && !fs.existsSync(path.join(root, "public", e.certificate))) errors.push(`content/about/events.json: certificate not found: public${e.certificate}`);
   for (const ph of e.photos || []) imageOk("content/about/events.json", ph.src, ph.alt ?? "", "photo");
 }
 for (const b of readJson("content/about/books.json")?.books || []) {

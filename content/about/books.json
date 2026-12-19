@@ -1,4 +1,89 @@
 {
   "_note": "Books That Shaped My Thinking. Add only books you have read. cover is optional: upload an image to public/images/about/books/ and set its path, otherwise a typographic cover is drawn. lessons is a short list of takeaways.",
-  "books": []
+  "books": [
+    {
+      "title": "The 5 AM Club",
+      "author": "Robin Sharma",
+      "cover": "",
+      "summary": "Told as a story about a billionaire mentor and two strangers, it argues that the first hour of the day sets up everything after it. What I took from it is that a deliberate morning routine is less about waking early and more about protecting time to think, move and learn before the day's noise begins.",
+      "lessons": [
+        "Use the first hour for exercise, reflection and learning (the 20/20/20 formula)",
+        "Small daily routines compound into big results",
+        "Protect focused time from distraction"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "The Monk Who Sold His Ferrari",
+      "author": "Robin Sharma",
+      "cover": "",
+      "summary": "A successful lawyer collapses from overwork, gives up his wealth and returns from the Himalayas with lessons on living well. The book reminded me that achievement without purpose, discipline and inner calm doesn't add up to a good life.",
+      "lessons": [
+        "Master your mind and know your purpose",
+        "Improve a little every day (kaizen)",
+        "Respect time and serve others"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "A Little Life",
+      "author": "Hanya Yanagihara",
+      "cover": "",
+      "summary": "Four friends build their lives in New York while one of them, Jude, carries the weight of a traumatic childhood. It's a long, painful novel about friendship, suffering and how much people can carry for each other. It taught me how deep the effects of trauma can run, and why patience and kindness matter.",
+      "lessons": [
+        "Friendship can be a kind of family",
+        "Healing is not always simple or complete",
+        "Kindness and patience matter more than we realise"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "Surrounded by Idiots",
+      "author": "Thomas Erikson",
+      "cover": "",
+      "summary": "Erikson sorts behaviour into four colours, Red, Yellow, Green and Blue, and shows how each communicates and reacts. It helped me see that most misunderstandings come from different styles rather than bad intentions, which is useful in teams, with customers and in leadership roles.",
+      "lessons": [
+        "People communicate in different, predictable styles",
+        "Adapt how you speak to the person in front of you",
+        "Understanding someone's style reduces conflict"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "11 Life Lessons from Nelson Mandela",
+      "author": "Ndaba Mandela",
+      "cover": "",
+      "summary": "Nelson Mandela's grandson shares memories of growing up with him, alongside Xhosa folk tales and the principles his grandfather lived by. Seeing Mandela through family memories made his values feel practical: lessons learned from how someone lives day to day, not only from their speeches.",
+      "lessons": [
+        "Values are taught by example",
+        "Stories and heritage carry lessons across generations",
+        "Leadership shows in everyday conduct"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "cover": "",
+      "summary": "A young Andalusian shepherd, Santiago, travels to Egypt in search of treasure and learns to read the omens along the way. It's a short book about following your own path. What stayed with me is that the journey, and what you learn on it, is often the real treasure.",
+      "lessons": [
+        "Pursue your own Personal Legend",
+        "Pay attention to the signs along the way",
+        "Fear of failure is a bigger obstacle than failure itself"
+      ],
+      "meaning": ""
+    },
+    {
+      "title": "The 7 Habits of Highly Effective People",
+      "author": "Stephen R. Covey",
+      "cover": "",
+      "summary": "Covey sets out seven habits that move a person from dependence to independence, and then to working well with others. Its focus on priorities and personal responsibility makes it a practical guide to managing study, work and personal goals.",
+      "lessons": [
+        "Be proactive and begin with the end in mind",
+        "Put first things first",
+        "Seek first to understand, then to be understood"
+      ],
+      "meaning": ""
+    }
+  ]
 }

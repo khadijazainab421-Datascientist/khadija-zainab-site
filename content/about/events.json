@@ -1,20 +1,86 @@
 {
-  "_note": "Events, experiences and places. Add only events you attended and places you visited. Photos: upload to public/images/about/events/ and list their paths with alt text. Dates are optional; leave empty if unsure.",
+  "_note": "Events, experiences and places. Add only events you attended and places you visited. date and endDate use YYYY-MM-DD (or YYYY-MM if the day is unknown). roles lists your confirmed roles. Photos and certificates: upload through /admin or put them in public/images/about/events/.",
   "events": [
     {
+      "title": "CLC Global",
+      "organiser": "",
+      "kind": "Event",
+      "roles": [
+        "Core Media Team Member",
+        "Management Team Member"
+      ],
+      "venue": "",
+      "city": "Islamabad",
+      "date": "2026-11-17",
+      "endDate": "2026-11-19",
+      "description": "",
+      "certificate": "",
+      "photos": []
+    },
+    {
       "title": "Change Makers Summit",
-      "organiser": "CLC Global",
+      "organiser": "",
       "kind": "Summit",
-      "role": "Part of the CLC Global team",
+      "roles": [
+        "Social Media Manager"
+      ],
       "venue": "University of Lahore",
       "city": "Lahore",
-      "date": "",
+      "date": "2026-11-21",
+      "endDate": "",
       "description": "",
+      "certificate": "",
       "photos": []
     }
   ],
   "places": [
-    { "name": "Wah Cantonment", "region": "Punjab, Pakistan", "kind": "Home", "note": "Where I live, study and run Vynex from." },
-    { "name": "University of Lahore", "region": "Lahore, Punjab", "kind": "University visited", "note": "Change Makers Summit with the CLC Global team." }
+    {
+      "name": "Lahore",
+      "region": "Punjab",
+      "kind": "City",
+      "note": ""
+    },
+    {
+      "name": "Islamabad",
+      "region": "Capital Territory",
+      "kind": "City",
+      "note": ""
+    },
+    {
+      "name": "Margalla Hills",
+      "region": "Islamabad",
+      "kind": "Hiking trails",
+      "note": ""
+    },
+    {
+      "name": "Murree",
+      "region": "Punjab",
+      "kind": "Hill station",
+      "note": ""
+    },
+    {
+      "name": "Panch Peer Rocks",
+      "region": "Pakistan",
+      "kind": "Landmark",
+      "note": ""
+    },
+    {
+      "name": "Northern Areas",
+      "region": "Pakistan",
+      "kind": "Region",
+      "note": ""
+    },
+    {
+      "name": "Kashmir",
+      "region": "Pakistan",
+      "kind": "Region",
+      "note": ""
+    },
+    {
+      "name": "Muzaffarabad",
+      "region": "Kashmir",
+      "kind": "City",
+      "note": ""
+    }
   ]
 }

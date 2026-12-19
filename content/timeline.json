@@ -1,5 +1,5 @@
 {
-  "_note": "Career and learning timeline shown on the About the Founder page. Newest first. kind is one of: project, education, work, venture.",
+  "_note": "Career and learning timeline shown on the About the Founder page. Newest first. kind is one of: project, education, work, venture, community.",
   "entries": [
     {
       "when": "Dec 2026",
@@ -14,6 +14,20 @@
       "kind": "project",
       "text": "Multi-tenant AI SaaS planned in eight phases; two parallel builds compared.",
       "link": "/projects/ai-social-workspace/"
+    },
+    {
+      "when": "Nov 2026",
+      "title": "Change Makers Summit",
+      "kind": "community",
+      "text": "Social Media Manager. University of Lahore.",
+      "link": "/about/founder/#events"
+    },
+    {
+      "when": "Nov 2026",
+      "title": "CLC Global, Islamabad",
+      "kind": "community",
+      "text": "Core Media Team Member and Management Team Member.",
+      "link": "/about/founder/#events"
     },
     {
       "when": "Aug 2026",
@@ -37,10 +51,44 @@
       "link": "/projects/lifemation-ai/"
     },
     {
+      "when": "Jan 2026",
+      "title": "Youth Council Pakistan",
+      "kind": "community",
+      "text": "Joined as Cabinet Assistant.",
+      "link": "/about/founder/#community"
+    },
+    {
+      "when": "Jan 2026",
+      "title": "IBM Data Analyst course",
+      "kind": "education",
+      "text": "Completed.",
+      "link": "/certifications/"
+    },
+    {
+      "when": "2025",
+      "title": "Volunteer Force Pakistan",
+      "kind": "community",
+      "text": "Social Operations Chairperson, part of the global team.",
+      "link": "/about/founder/#community"
+    },
+    {
+      "when": "Jun 2025",
+      "title": "Linux for Security Experts",
+      "kind": "education",
+      "text": "Codio course completed.",
+      "link": "/certifications/"
+    },
+    {
       "when": "Sep 2024",
       "title": "BS Data Science begins",
       "kind": "education",
       "text": "Virtual University of Pakistan, expected to finish in September 2028."
+    },
+    {
+      "when": "Nov 2023 – Jun 2026",
+      "title": "Educational Consultant",
+      "kind": "work",
+      "text": "Study Abroad Network (Pvt) Ltd., Wah Cantonment."
     },
     {
       "when": "2023",
@@ -48,12 +96,6 @@
       "kind": "venture",
       "text": "Hosting and cloud infrastructure company based in Wah Cantt, Pakistan: VPS, RDP, dedicated servers, email and SSL.",
       "link": "/about/vynex/"
-    },
-    {
-      "when": "Nov 2023 – Jun 2026",
-      "title": "Educational Consultant",
-      "kind": "work",
-      "text": "Study Abroad Network (Pvt) Ltd., Wah Cantonment."
     },
     {
       "when": "Jan 2022 – Oct 2023",

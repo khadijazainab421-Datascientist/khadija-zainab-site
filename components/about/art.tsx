@@ -100,27 +100,6 @@ export function StoreArt() {
   );
 }
 
-/** Wah Cantonment and Lahore as stops on a hand-drawn route (a diagram, not a map). */
-export function PlacesArt({ stops }: { stops: { name: string; sub: string }[] }) {
-  const n = Math.max(stops.length, 1);
-  const xs = stops.map((_, i) => (n === 1 ? 400 : 120 + (i * 560) / (n - 1)));
-  return (
-    <Art label={`Diagram of places: ${stops.map((s) => s.name).join(", ")}`} h={300}>
-      <path d={`M ${xs[0] ?? 120} 150 ${xs.slice(1).map((x, i) => `C ${(xs[i] + x) / 2} ${i % 2 ? 60 : 240}, ${(xs[i] + x) / 2} ${i % 2 ? 240 : 60}, ${x} 150`).join(" ")}`}
-        fill="none" stroke={C.ink} strokeWidth={3} strokeDasharray="10 10" className="flow" />
-      {stops.map((s, i) => (
-        <g key={s.name}>
-          <circle cx={xs[i]} cy={150} r={26} fill={i === 0 ? C.blue : C.red} stroke={C.ink} strokeWidth={4} />
-          <circle cx={xs[i]} cy={150} r={8} fill={C.paper} />
-          <text x={xs[i]} y={214} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={24} fill={C.ink}>{s.name}</text>
-          <text x={xs[i]} y={240} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={C.muted}>{s.sub.toUpperCase()}</text>
-        </g>
-      ))}
-      <text x={40} y={48} fontFamily={MONO} fontSize={13} fill={C.ink} letterSpacing={1}>ROUTE / {stops.length} STOP{stops.length === 1 ? "" : "S"}</text>
-    </Art>
-  );
-}
-
 /** A typographic book cover, used when no cover image has been uploaded. */
 export function BookCover({ title, author, i }: { title: string; author: string; i: number }) {
   const bg = [C.blue, C.red, C.ink][i % 3];
@@ -129,15 +108,15 @@ export function BookCover({ title, author, i }: { title: string; author: string;
   const lines: string[] = [];
   for (const w of words) {
     const last = lines[lines.length - 1];
-    if (last && (last + " " + w).length <= 13) lines[lines.length - 1] = last + " " + w;
+    if (last && (last + " " + w).length <= 11) lines[lines.length - 1] = last + " " + w;
     else lines.push(w);
   }
   return (
     <svg viewBox="0 0 200 300" role="img" aria-label={`Cover: ${title} by ${author}`}>
       <rect width="200" height="300" fill={bg} />
       <rect x="12" y="12" width="176" height="276" fill="none" stroke={fg} strokeWidth="2" />
-      {lines.slice(0, 5).map((l, k) => (
-        <text key={k} x="24" y={70 + k * 30} fontFamily={SANS} fontWeight={900} fontSize="25" fill={fg}>{l}</text>
+      {lines.slice(0, 6).map((l, k) => (
+        <text key={k} x="24" y={66 + k * 27} fontFamily={SANS} fontWeight={900} fontSize="21" fill={fg} textLength={l.length > 9 ? 150 : undefined} lengthAdjust="spacingAndGlyphs">{l}</text>
       ))}
       <line x1="24" x2="90" y1="238" y2="238" stroke={fg} strokeWidth="3" />
       <text x="24" y="264" fontFamily={SERIF} fontStyle="italic" fontSize="16" fill={fg}>{author}</text>

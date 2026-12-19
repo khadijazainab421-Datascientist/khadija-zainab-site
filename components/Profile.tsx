@@ -63,7 +63,8 @@ export function CertList({ only, kind }: { only?: "featured"; kind?: Certificati
   return (
     <div className="grid grid-3">
       {list.map((c, i) => {
-        const origin = [c.issuer, c.date].filter(Boolean).join(" · ");
+        const done = c.status === "completed" ? (c.date ? `Completed ${c.date}` : "Completed") : c.status === "in-progress" ? "In progress" : c.date;
+        const origin = [c.issuer, done].filter(Boolean).join(" · ");
         return (
           <article key={c.name} className={`cert cert--${c.kind}`}>
             <Seal c={c} i={i} />
@@ -75,7 +76,7 @@ export function CertList({ only, kind }: { only?: "featured"; kind?: Certificati
               {c.url ? (
                 <p style={{ marginTop: ".5rem" }}><a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>Verify credential →</a></p>
               ) : (
-                <p className="cert__pending">{c.kind === "course" ? (c.date ? "Certificate link to be added" : "Completion details to be added") : "Credential link to be added"}</p>
+                <p className="cert__pending">{c.kind === "course" ? (c.status === "completed" ? "Certificate link to be added" : "Completion to be confirmed") : "Credential link to be added"}</p>
               )}
             </div>
           </article>

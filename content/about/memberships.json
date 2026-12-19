@@ -1,14 +1,18 @@
 {
-  "_note": "Organisations, memberships and community involvement on the About the Founder page. Only add titles, dates and responsibilities you have confirmed. Empty fields are not shown.",
+  "_note": "Organisations and memberships on the About the Founder page. Only add titles, dates and responsibilities you have confirmed. Events go in events.json.",
   "organisations": [
     {
       "name": "Volunteer Force Pakistan",
       "short": "VFP",
       "kind": "Volunteer organisation",
-      "membership": "Official member",
-      "highlights": ["Part of the global team", "Involved in leadership activities"],
-      "role": "",
-      "since": "",
+      "membership": "Official member · Global team",
+      "role": "Social Operations Chairperson",
+      "since": "2025",
+      "highlights": [
+        "Leadership activities: CLC Global and the Change Makers Summit",
+        "Social media and media coordination",
+        "Management responsibilities"
+      ],
       "description": "",
       "url": "",
       "accent": "red"
@@ -18,24 +22,15 @@
       "short": "YCP",
       "kind": "Youth and community engagement",
       "membership": "Official member",
-      "highlights": ["Community and youth engagement"],
-      "role": "",
-      "since": "",
+      "role": "Cabinet Assistant",
+      "since": "January 2026",
+      "highlights": [
+        "Operational tasks",
+        "Supporting organisational activities"
+      ],
       "description": "",
       "url": "",
       "accent": "blue"
-    },
-    {
-      "name": "CLC Global",
-      "short": "CLC",
-      "kind": "Change Makers Summit",
-      "membership": "Team member at the summit",
-      "highlights": ["Visited CLC Global", "Part of the CLC Global team at the Change Makers Summit, University of Lahore"],
-      "role": "",
-      "since": "",
-      "description": "",
-      "url": "",
-      "accent": "ink"
     }
   ]
 }

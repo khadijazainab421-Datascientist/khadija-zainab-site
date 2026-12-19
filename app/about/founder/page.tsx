@@ -1,20 +1,20 @@
 import Link from "next/link";
 import { AboutNav, Chapter, ChapterNav, Portrait } from "@/components/about/AboutParts";
-import { BookCover, EmptyShelf, PlacesArt } from "@/components/about/art";
+import { BookCover, EmptyShelf } from "@/components/about/art";
 import { Headline } from "@/components/Headline";
 import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { CertList, SkillGrid } from "@/components/Profile";
 import { SocialLinks } from "@/components/Social";
 import timeline from "@/content/timeline.json";
-import { books, events, founder, hobbies, monthYear, organisations, places, programmeProgress, type HobbyIcon } from "@/lib/about";
+import { books, dateRange, events, founder, hobbies, monthYear, organisations, places, programmeProgress, type HobbyIcon } from "@/lib/about";
 import { courses, credentials, getArticles, getProjects, site, SITE_URL } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About the Founder: Khadija Zainab, founder of Vynex",
   description:
-    "Khadija Zainab is a BS Data Science student at Virtual University of Pakistan and the founder of Vynex: her studies, skills, projects, leadership and community work, courses and events.",
+    "Khadija Zainab is a Data Science student, technology enthusiast and the founder of Vynex: her studies, skills, projects, leadership and community work, books, courses, events and travels.",
   path: "/about/founder/",
   type: "profile",
 });
@@ -31,7 +31,7 @@ const CHAPTERS = [
   { id: "connect", label: "Connect" },
 ];
 
-const KIND_COLOR: Record<string, string> = { project: "var(--red)", education: "var(--blue)", work: "var(--ink)", venture: "var(--paper)" };
+const KIND_COLOR: Record<string, string> = { project: "var(--red)", education: "var(--blue)", work: "var(--ink)", venture: "var(--paper)", community: "var(--blue-soft)" };
 const GROUP_LABEL = { data: "Data", security: "Security", technology: "Technology & delivery" } as const;
 const HOBBY_GLYPH: Record<HobbyIcon, string> = { book: "¶", code: "</>", map: "◎", people: "◉◉", camera: "▣", pen: "✎", music: "♪", globe: "◍", spark: "✦" };
 
@@ -97,8 +97,16 @@ export default function FounderPage() {
             })}
             {f.achievements.length > 0 && (
               <article className="edu__card">
-                <span className="mono">Academic achievements</span>
-                <ul className="feature-list">{f.achievements.map((a, k) => <li key={a.title}><span>{String(k + 1).padStart(2, "0")}</span>{a.title}{a.detail ? `: ${a.detail}` : ""}</li>)}</ul>
+                <span className="mono">Achievements &amp; recognition</span>
+                <ul className="honours">
+                  {f.achievements.map((a) => (
+                    <li key={a.title}>
+                      {a.kind && <span className={`honours__kind honours__kind--${a.kind.toLowerCase()}`}>{a.kind}</span>}
+                      <b>{a.title}</b>
+                      {a.detail && <span className="honours__detail">{a.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
               </article>
             )}
           </div>
@@ -307,38 +315,41 @@ export default function FounderPage() {
         <div className="wrap">
           <Chapter id="events" n={8} kicker="Travel, events & conferences" title="Events, Experiences & *Places*" />
           <div className="grid grid-2" style={{ alignItems: "start" }}>
-            <div style={{ display: "grid", gap: "1.5rem" }}>
-              {events.map((e) => (
-                <article key={e.title} className="event">
-                  <div className="event__ticket">
-                    <span className="mono">{e.kind}</span>
-                    <b>{e.city || "—"}</b>
-                    <span className="mono">{e.date ? monthYear(e.date) : "Date to be added"}</span>
-                  </div>
-                  <div className="event__body">
-                    <h3>{e.title}</h3>
-                    <p className="mono">{[e.organiser, e.venue].filter(Boolean).join(" · ")}</p>
-                    {e.role && <p className="event__role">{e.role}</p>}
-                    {e.description && <p className="body-serif">{e.description}</p>}
-                    {e.photos.length > 0 && (
-                      <div className="gallery">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {e.photos.map((ph) => <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" />)}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div style={{ display: "grid", gap: "1.2rem" }}>
-              <div className="art-frame"><PlacesArt stops={places.map((p) => ({ name: p.name, sub: p.kind }))} /></div>
-              <ul className="places">
-                {places.map((p) => (
-                  <li key={p.name}><b>{p.name}</b><span className="mono">{p.region}</span>{p.note && <p className="body-serif">{p.note}</p>}</li>
-                ))}
-              </ul>
-            </div>
+            {events.map((e) => (
+              <article key={e.title} className="event">
+                <div className="event__ticket">
+                  <span className="mono">{e.kind}</span>
+                  <b>{e.city || "—"}</b>
+                  <span className="mono">{e.date ? dateRange(e.date, e.endDate) : "Date to be added"}</span>
+                </div>
+                <div className="event__body">
+                  <h3>{e.title}</h3>
+                  {(e.organiser || e.venue) && <p className="mono">{[e.organiser, e.venue].filter(Boolean).join(" · ")}</p>}
+                  {e.roles.map((r) => <p key={r} className="event__role">{r}</p>)}
+                  {e.description && <p className="body-serif">{e.description}</p>}
+                  {e.certificate && <a className="section-head__link" href={e.certificate} target="_blank" rel="noopener noreferrer">Certificate →</a>}
+                  {e.photos.length > 0 && (
+                    <div className="gallery">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {e.photos.map((ph) => <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" />)}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
+          <h3 className="display display-s" style={{ margin: "3.5rem 0 1.4rem" }}>Places I&rsquo;ve <em>explored</em></h3>
+          <ul className="stamps">
+            {places.map((p, i) => (
+              <li key={p.name} className={`stamp stamp--${["blue", "red", "card", "ink"][i % 4]}`}>
+                <span className="stamp__no mono">{String(i + 1).padStart(2, "0")}</span>
+                <span className="stamp__kind mono">{p.kind}</span>
+                <b>{p.name}</b>
+                <span className="stamp__region mono">{p.region}</span>
+                {p.note && <p className="body-serif">{p.note}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
