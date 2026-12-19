@@ -1,7 +1,8 @@
-# The In-Between: Khadija Zainab
+# Secure Signals: Khadija Zainab
 
 Personal technology publication and portfolio: data science, cybersecurity and
 technology writing, plus documented projects with reproduced results.
+Its illustrated series, **The In-Between**, has its own page at `/the-in-between/`.
 
 This is an **independent project**. It is not connected to Vynex's website,
 repositories, backend, database, customer portal or integrations.

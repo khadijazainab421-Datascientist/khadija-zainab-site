@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: PageProps<"/[section]/[slu
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link> / <Link href={`/${a.section}/`}>{s.label}</Link> / <span aria-current="page">Issue {pad(a.issue)}</span>
         </nav>
-        <span className={`kicker ${s.accent === "red" ? "kicker--red" : s.accent === "blue" ? "kicker--blue" : ""}`}>Issue {pad(a.issue)} / {s.short}</span>
+        <span className={`kicker ${s.accent === "red" ? "kicker--red" : s.accent === "blue" ? "kicker--blue" : ""}`}><Link href="/the-in-between/" style={{ color: "inherit" }}>{site.series}</Link> · Issue {pad(a.issue)} / {s.short}</span>
         <Headline text={a.headline} className="display display-l" />
         <p className="serif-lede" style={{ maxWidth: "52ch" }}>{a.description}</p>
         <div className="acard__meta" style={{ fontSize: ".78rem" }}>
@@ -103,7 +103,11 @@ export default async function ArticlePage({ params }: PageProps<"/[section]/[slu
         mainEntityOfPage: url,
         author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: site.name, url: `${SITE_URL}/about/` },
         publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: site.name },
-        isPartOf: { "@type": "Blog", name: site.publication, url: `${SITE_URL}/articles/` },
+        isPartOf: [
+          { "@type": "Blog", name: site.publication, url: `${SITE_URL}/articles/` },
+          { "@type": "CreativeWorkSeries", name: site.series, url: `${SITE_URL}/the-in-between/` },
+        ],
+        position: a.issue,
       }} />
       <JsonLd data={{
         "@context": "https://schema.org",

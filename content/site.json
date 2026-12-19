@@ -1,14 +1,18 @@
 {
   "name": "Khadija Zainab",
-  "publication": "The In-Between",
-  "url": "https://khadija-zainab.netlify.app",
+  "publication": "Secure Signals",
+  "series": "The In-Between",
+  "url": "https://secure-signals.netlify.app",
   "role": "Data Science student · Cybersecurity · Machine learning",
   "headline": "Data science, cybersecurity, and the space *in-between.*",
-  "intro": "I'm a Data Science student at Virtual University of Pakistan. I build machine-learning models, analyse data in Python and SQL, design Power BI dashboards and explore how data can make systems safer. The In-Between is where I publish what I learn, show what I build and explain the technology I work with.",
+  "intro": "I'm a Data Science student at Virtual University of Pakistan. I build machine-learning models, analyse data in Python and SQL, design Power BI dashboards and explore how data can make systems safer. Secure Signals is where I publish what I learn, show what I build and explain the technology I work with. Its illustrated series, The In-Between, takes one idea per issue.",
   "description": "Khadija Zainab: Data Science student writing about cybersecurity, data science and technology, with projects in machine learning, intrusion detection, phishing detection and business intelligence.",
   "location": "Wah Cantonment, Punjab, Pakistan",
   "tagline": "A series by the founder of Vynex",
-  "titles": ["Data scientist", "Founder"],
+  "titles": [
+    "Data scientist",
+    "Founder"
+  ],
   "currentlyLearning": [
     "Model validation beyond a single train/test split",
     "Security headers, TLS and DNS hardening",

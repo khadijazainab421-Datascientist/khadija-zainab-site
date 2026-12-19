@@ -1,7 +1,7 @@
 {
   "name": "khadija-zainab-site",
   "version": "1.0.0",
-  "description": "The In-Between — personal technology publication and portfolio of Khadija Zainab",
+  "description": "Secure Signals — personal technology publication and portfolio of Khadija Zainab",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

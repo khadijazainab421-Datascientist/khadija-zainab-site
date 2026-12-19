@@ -3,7 +3,7 @@ import { Headline } from "@/components/Headline";
 import { getAllTags, tagSlug } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "Topics and tags", description: "Browse every topic covered in The In-Between, from phishing and intrusion detection to pandas, SQL and cloud computing.", path: "/tags/" });
+export const metadata = pageMeta({ title: "Topics and tags", description: "Browse every topic covered in Secure Signals, from phishing and intrusion detection to pandas, SQL and cloud computing.", path: "/tags/" });
 
 export default function TagsPage() {
   const tags = getAllTags();

@@ -1,4 +1,4 @@
-# Publishing on The In-Between
+# Publishing on Secure Signals
 
 Everything on the site comes from the `content/` folder. **You never need to edit
 components to publish.** Add or change a file, and every listing, section page,
@@ -32,7 +32,7 @@ rebuilds the site (about a minute).
    `khadijazainab421-Datascientist/khadija-zainab-site`. If you ever rename or move the
    repository, update the `repo:` line there and commit the change.
 2. On GitHub, open **Settings → Developer settings → OAuth Apps → New OAuth App**:
-   - Homepage URL: your site address (e.g. `https://khadija-zainab.netlify.app`)
+   - Homepage URL: your site address (e.g. `https://secure-signals.netlify.app`)
    - Authorization callback URL: `https://api.netlify.com/auth/done`
    Copy the **Client ID**, then generate and copy a **Client secret**.
 3. In Netlify, open your site → **Site configuration → Access & security → OAuth →

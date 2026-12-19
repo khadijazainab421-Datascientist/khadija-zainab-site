@@ -12,7 +12,7 @@ const find = (slug: string) => getAllTags().find((t) => tagSlug(t.tag) === slug)
 export async function generateMetadata({ params }: PageProps<"/tags/[tag]">) {
   const t = find((await params).tag);
   if (!t) return {};
-  return pageMeta({ title: `#${t.tag}`, description: `Articles about ${t.tag} by Khadija Zainab: ${t.count} article${t.count > 1 ? "s" : ""} in The In-Between.`, path: `/tags/${tagSlug(t.tag)}/` });
+  return pageMeta({ title: `#${t.tag}`, description: `Articles about ${t.tag} by Khadija Zainab: ${t.count} article${t.count > 1 ? "s" : ""} in Secure Signals.`, path: `/tags/${tagSlug(t.tag)}/` });
 }
 
 export default async function TagPage({ params }: PageProps<"/tags/[tag]">) {

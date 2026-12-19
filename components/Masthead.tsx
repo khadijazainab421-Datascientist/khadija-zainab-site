@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import site from "@/content/site.json";
 
 const NAV = [
   { href: "/projects/", label: "Projects" },
@@ -22,8 +23,8 @@ export function Masthead({ issueLabel }: { issueLabel: string }) {
     <header className="masthead">
       <div className="wrap" style={{ position: "relative" }}>
         <div className="masthead__bar">
-          <Link href="/" className="wordmark" aria-label="The In-Between: home">
-            The In-Between
+          <Link href="/" className="wordmark" aria-label={`${site.publication}: home`}>
+            {site.publication}
             <small>Khadija Zainab</small>
           </Link>
           <span className="mono masthead__issue" aria-hidden>

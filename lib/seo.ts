@@ -8,7 +8,8 @@ export function pageMeta({ title, description, path, image, type = "website", pu
   const desc = description || site.description;
   const og = image || "/og/default.png";
   return {
-    title,
+    // Leave title out when there is none, so the layout's default title applies.
+    ...(title ? { title } : {}),
     description: desc,
     alternates: { canonical: path },
     openGraph: {

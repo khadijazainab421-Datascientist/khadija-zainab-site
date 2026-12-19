@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/"), lastModified: latest, changeFrequency: "weekly", priority: 1 },
     { url: u("/about/"), changeFrequency: "monthly", priority: 0.8 },
     { url: u("/projects/"), changeFrequency: "monthly", priority: 0.9 },
+    { url: u("/the-in-between/"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: u("/articles/"), lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: u("/certifications/"), changeFrequency: "monthly", priority: 0.5 },
     { url: u("/contact/"), changeFrequency: "yearly", priority: 0.4 },

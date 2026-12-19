@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Articles: cybersecurity, data science and technology",
-  description: "Every article in The In-Between, searchable by keyword, section and tag: phishing, intrusion detection, pandas, SQL, machine learning, AI and cloud.",
+  description: "Every article in Secure Signals, including every issue of The In-Between,, searchable by keyword, section and tag: phishing, intrusion detection, pandas, SQL, machine learning, AI and cloud.",
   path: "/articles/",
 });
 

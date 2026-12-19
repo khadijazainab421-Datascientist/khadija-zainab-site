@@ -22,6 +22,7 @@ export function Footer() {
               {SECTION_IDS.map((s) => (
                 <li key={s}><Link href={`/${s}/`}>{SECTIONS[s].label}</Link></li>
               ))}
+              <li><Link href="/the-in-between/">The In-Between series</Link></li>
               <li><Link href="/articles/">All articles</Link></li>
               <li><Link href="/tags/">Topics &amp; tags</Link></li>
             </ul>

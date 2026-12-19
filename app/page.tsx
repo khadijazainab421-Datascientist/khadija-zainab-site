@@ -46,7 +46,7 @@ export default function Home() {
             <p className="serif-lede reveal reveal-3">{site.intro}</p>
             <div className="hero__actions reveal reveal-3">
               <Link href="/projects/" className="btn btn--ink">See what I&rsquo;ve built <Icon.arrow /></Link>
-              <Link href="/articles/" className="btn">Read the publication</Link>
+              <Link href="/the-in-between/" className="btn">Read The In-Between</Link>
             </div>
             <div className="hero__meta mono">
               <span>BS Data Science · Virtual University of Pakistan</span>
