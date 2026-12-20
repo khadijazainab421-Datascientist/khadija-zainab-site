@@ -68,7 +68,7 @@ export const SECTION_IDS = Object.keys(SECTIONS) as SectionId[];
 
 export type CoverMotif =
   | "inbox" | "table" | "network" | "headers" | "bars" | "scatter"
-  | "sql" | "layers" | "fallback" | "phases" | "matrix" | "shield" | "tfidf";
+  | "sql" | "layers" | "fallback" | "phases" | "matrix" | "shield" | "tfidf" | "correlation";
 
 export interface ArticleMeta {
   slug: string;
@@ -80,6 +80,8 @@ export interface ArticleMeta {
   section: SectionId;
   tags: string[];
   featured: boolean;
+  /** Shown on the homepage (at most two). */
+  homepage: boolean;
   draft: boolean;
   cover: { motif: CoverMotif; accent: "blue" | "red" | "ink" };
   coverImage?: string;
@@ -135,6 +137,7 @@ function loadArticles() {
       section,
       tags: ((data.tags as string[]) || []).map((t) => String(t).toLowerCase()),
       featured: Boolean(data.featured),
+      homepage: Boolean(data.homepage),
       draft: Boolean(data.draft),
       cover: {
         motif: (data.cover?.motif as CoverMotif) || "layers",

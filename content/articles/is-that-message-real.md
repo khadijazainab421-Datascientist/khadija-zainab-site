@@ -7,6 +7,7 @@ issue: 3
 section: cybersecurity
 tags: [phishing, security awareness, email security, social engineering]
 featured: true
+homepage: true
 cover: { motif: inbox, accent: red }
 relatedProject: phishing-email-detector
 ---

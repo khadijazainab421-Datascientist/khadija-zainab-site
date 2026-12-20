@@ -3,7 +3,7 @@ title: "R² = 0.67: reading regression results honestly"
 headline: "R² = 0.67. *Now what?*"
 description: "What MAE and R² mean in plain language, how an actual-vs-predicted plot shows where a model fails, and why the Boston housing dataset is better treated as a lesson than a benchmark."
 date: 2026-12-19
-issue: 10
+issue: 11
 section: data-science
 tags: [regression, machine learning, model evaluation, data visualization, ethics]
 featured: false

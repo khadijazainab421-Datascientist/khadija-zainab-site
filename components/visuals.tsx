@@ -468,9 +468,48 @@ function Website() {
 
 /* ===================================================== registry */
 
+/** Two series that rise and fall together because of a third factor (The In-Between, Issue 04). Illustrative shape, not data. */
+function Correlation() {
+  const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  const shape = [4, 6, 12, 26, 44, 66, 78, 74, 56, 30, 14, 6];
+  const x = (i: number) => 140 + i * 50;
+  const y = (v: number, lift: number) => 405 - v * 2.5 - lift;
+  const path = (lift: number) => shape.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v, lift)}`).join(" ");
+  return (
+    <Canvas label="Illustration: ice cream sales and sunburn cases rise and fall together through the year; the real cause is summer heat">
+      <Win x={60} y={30} w={680} h={440} title="ICE CREAM vs SUNBURN · ILLUSTRATION" shadow={9}>
+        <line x1={115} y1={420} x2={705} y2={420} stroke={C.ink} strokeWidth={3} />
+        <line x1={115} y1={110} x2={115} y2={420} stroke={C.ink} strokeWidth={3} />
+        <path d={path(16)} fill="none" stroke={C.red} strokeWidth={5} strokeLinejoin="round" />
+        <path d={path(0)} fill="none" stroke={C.blue} strokeWidth={5} strokeLinejoin="round" />
+        {shape.map((v, i) => (
+          <g key={i}>
+            <circle cx={x(i)} cy={y(v, 16)} r={6} fill={C.red} stroke={C.ink} strokeWidth={2} />
+            <circle cx={x(i)} cy={y(v, 0)} r={6} fill={C.blue} stroke={C.ink} strokeWidth={2} />
+            <text x={x(i)} y={446} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={C.ink}>{months[i]}</text>
+          </g>
+        ))}
+        <rect x={135} y={98} width={20} height={12} fill={C.red} />
+        <text x={164} y={109} fontFamily={MONO} fontSize={15} fill={C.ink}>ICE CREAM SALES</text>
+        <rect x={135} y={124} width={20} height={12} fill={C.blue} />
+        <text x={164} y={135} fontFamily={MONO} fontSize={15} fill={C.ink}>SUNBURN CASES</text>
+        <g transform="translate(640 140)">
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (i * Math.PI) / 4;
+            return <line key={i} x1={Math.cos(a) * 44} y1={Math.sin(a) * 44} x2={Math.cos(a) * 58} y2={Math.sin(a) * 58} stroke={C.ink} strokeWidth={4} strokeLinecap="round" />;
+          })}
+          <circle r={34} fill="#f6c431" stroke={C.ink} strokeWidth={3} />
+        </g>
+        <text x={566} y={128} textAnchor="end" fontFamily={SERIF} fontStyle="italic" fontSize={19} fill={C.ink}>the real cause:</text>
+        <text x={566} y={156} textAnchor="end" fontFamily={SERIF} fontStyle="italic" fontWeight={700} fontSize={23} fill="var(--red-ink)">summer heat</text>
+      </Win>
+    </Canvas>
+  );
+}
+
 export type MotifKey =
   | "inbox" | "table" | "network" | "headers" | "bars" | "scatter" | "sql" | "layers"
-  | "fallback" | "phases" | "matrix" | "shield" | "tfidf"
+  | "fallback" | "phases" | "matrix" | "shield" | "tfidf" | "correlation"
   // project-specific
   | "churn" | "regression" | "sales" | "dashboard" | "dashboard-light" | "website" | "importance";
 
@@ -488,6 +527,7 @@ export function Motif({ motif }: { motif: MotifKey | string }) {
     case "phases": return <Phases />;
     case "matrix": return <Matrix />;
     case "tfidf": return <Tfidf />;
+    case "correlation": return <Correlation />;
     case "shield": return <Shield />;
     case "dashboard": return <Dashboard />;
     case "dashboard-light": return <Dashboard dark={false} />;

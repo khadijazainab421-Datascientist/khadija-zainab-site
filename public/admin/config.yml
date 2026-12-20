@@ -49,7 +49,8 @@ collections:
           - { label: Data Science, value: data-science }
           - { label: Technology & Insights, value: technology }
       - { label: Tags (lowercase), name: tags, widget: list, allow_add: true }
-      - { label: Featured on the home and section pages, name: featured, widget: boolean, default: false }
+      - { label: Featured on the section and archive pages, name: featured, widget: boolean, default: false }
+      - { label: Show on the homepage (keep this to two articles), name: homepage, widget: boolean, default: false }
       - { label: Draft (hidden from the live site), name: draft, widget: boolean, default: false }
       - label: Cover
         name: cover
@@ -58,7 +59,7 @@ collections:
           - label: Illustration
             name: motif
             widget: select
-            options: [inbox, tfidf, table, network, headers, bars, scatter, sql, layers, fallback, phases, matrix, shield]
+            options: [inbox, tfidf, table, network, headers, bars, scatter, sql, layers, fallback, phases, matrix, shield, correlation]
             default: layers
           - { label: Accent colour, name: accent, widget: select, options: [blue, red, ink], default: blue }
       - { label: Cover image (replaces the illustration), name: coverImage, widget: image, required: false }

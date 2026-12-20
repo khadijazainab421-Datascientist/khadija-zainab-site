@@ -443,6 +443,7 @@ main { display: block; }
 .prose .steps b { display: block; font-size: 1.12rem; }
 .prose .fig { border: 3px solid var(--ink); background: var(--card); box-shadow: var(--shadow-sm); padding: 1rem; margin-top: 1.6em; }
 .prose .fig svg { width: 100%; height: auto; }
+.prose .fig img { border: 0; box-shadow: none; display: block; width: 100%; height: auto; margin: 0 auto; max-width: 640px; }
 .prose .fig .t { font-family: var(--f-mono); font-size: 11px; }
 .prose .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-family: var(--f-display); font-size: .98rem; }
 .prose .compare > div { border: 3px solid var(--ink); background: var(--card); padding: .9rem 1rem; }

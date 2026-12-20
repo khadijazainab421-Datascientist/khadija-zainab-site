@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Headline } from "@/components/Headline";
 import { HeroStage } from "@/components/HeroStage";
-import { ArticleCard, ArticleListItem, ProjectCard } from "@/components/Cards";
+import { ArticleCard, ProjectCard } from "@/components/Cards";
 import { CertList, SkillGrid } from "@/components/Profile";
 import { SocialLinks } from "@/components/Social";
 import { Icon } from "@/components/icons";
@@ -25,10 +25,8 @@ export default function Home() {
   const projects = getProjects();
   const featuredProjects = projects.filter((p) => p.featured);
   const articles = getArticles();
-  // Featured articles lead each section, newest first.
-  const byFeatured = (list: ReturnType<typeof getArticles>) => [...list.filter((a) => a.featured), ...list.filter((a) => !a.featured)];
-  const cyber = byFeatured(getArticles({ section: "cybersecurity" }));
-  const data = byFeatured(getArticles({ section: "data-science" }));
+  // The homepage shows two articles: those marked "homepage", then featured ones, newest first.
+  const homeArticles = [...articles.filter((a) => a.homepage), ...articles.filter((a) => !a.homepage && a.featured), ...articles.filter((a) => !a.homepage && !a.featured)].slice(0, 2);
   const latest = articles[0];
 
   const ticker = [...SECTIONS.cybersecurity.topics, ...SECTIONS["data-science"].topics, ...SECTIONS.technology.topics];
@@ -79,39 +77,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--ink" aria-labelledby="h-cyber">
+      <section className="section section--ink" aria-labelledby="h-articles">
         <div className="wrap">
           <div className="section-head">
-            <div className="section-head__top"><span className="kicker">Section 01 / {SECTIONS.cybersecurity.label}</span></div>
-            <h2 id="h-cyber" className="display display-m">Stay one click <em>ahead.</em></h2>
-            <Link href="/cybersecurity/" className="section-head__link">All cybersecurity →</Link>
+            <div className="section-head__top"><span className="kicker">{site.publication} / Featured</span></div>
+            <h2 id="h-articles" className="display display-m">Fresh off the <em>press.</em></h2>
+            <Link href="/articles/" className="section-head__link">All {articles.length} articles →</Link>
           </div>
           <div className="grid grid-2" style={{ alignItems: "start" }}>
-            {cyber[0] && <ArticleCard a={cyber[0]} variant="lead" />}
-            <div style={{ display: "grid", gap: "1.6rem" }}>
-              {cyber.slice(1, 4).map((a) => <ArticleCard key={a.slug} a={a} variant="row" />)}
-            </div>
+            {homeArticles.map((a) => <ArticleCard key={a.slug} a={a} />)}
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="h-data">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="section-head__top"><span className="kicker">Section 02 / {SECTIONS["data-science"].label}</span></div>
-            <h2 id="h-data" className="display display-m">Data, <em className="plain">cleaned</em> and <strong>explained.</strong></h2>
-            <Link href="/data-science/" className="section-head__link">All data science →</Link>
-          </div>
-          <div className="grid grid-3">
-            {data.slice(0, 3).map((a) => <ArticleCard key={a.slug} a={a} />)}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="h-latest">
-        <div className="wrap grid" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
-          <SectionHead id="h-latest" kicker="Latest publications" title="Fresh off the *press.*" href="/articles/" linkLabel="Archive & search" />
-          <div>{articles.slice(0, 6).map((a) => <ArticleListItem key={a.slug} a={a} />)}</div>
         </div>
       </section>
 
