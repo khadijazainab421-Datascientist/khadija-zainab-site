@@ -2,7 +2,7 @@
 title: "Clean data beats clever models"
 headline: "Clean data _beats_ clever **models.**"
 description: "Why consistent dates and categories matter more than algorithm choice, with pandas code to standardise messy CSV fields and three habits that stop the mess at its source."
-date: 2026-12-19
+date: 2025-02-11
 issue: 2
 section: data-science
 tags: [data cleaning, pandas, python, eda, data quality]
@@ -14,11 +14,11 @@ Look at these five rows from a CSV file:
 
 | date | city |
 |---|---|
-| 12/01/26 | Lahore |
-| 2026-1-12 | lahore |
+| 12/01/25 | Lahore |
+| 2025-1-12 | lahore |
 | Jan 12 | LHR |
-| 12.1.2026 | ?? |
-| 13-01-2026 | Lhr |
+| 12.1.2025 | ?? |
+| 13-01-2025 | Lhr |
 
 Four of them probably describe the same day and the same city. To a computer they are five different dates and four different cities. Any count, chart or model built on this column starts out wrong.
 
@@ -38,8 +38,8 @@ df["date"] = df["date"].dt.strftime("%Y-%m-%d")
 
 Two details matter:
 
-- **`dayfirst=True`** decides whether `12/01/26` means 12 January or 1 December. Pakistan and the UK write the day first, while the US writes the month first. Choose this based on where the data came from, not the library default.
-- **`errors="coerce"`** turns values that can't be parsed into `NaT` instead of crashing. Then you *count* them and look at them. I used the same approach for numbers in my [sales analysis](/projects/sales-data-analysis/), where some sales and profit values in the raw file weren't clean numbers.
+- **`dayfirst=True`** decides whether `12/01/25` means 12 January or 1 December. Pakistan and the UK write the day first, while the US writes the month first. Choose this based on where the data came from, not the library default.
+- **`errors="coerce"`** turns values that can't be parsed into `NaT` instead of crashing. Then you *count* them and look at them. *Added in 2026:* I later used the same approach for numbers in my [sales analysis](/projects/sales-data-analysis/), where some sales and profit values in the raw file weren't clean numbers.
 
 Some values can't be fixed by code. `Jan 12` has no year, so a person who knows the source has to decide.
 

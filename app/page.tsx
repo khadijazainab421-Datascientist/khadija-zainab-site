@@ -81,7 +81,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <div className="section-head__top"><span className="kicker">{site.publication} / Featured</span></div>
-            <h2 id="h-articles" className="display display-m">Fresh off the <em>press.</em></h2>
+            <h2 id="h-articles" className="display display-m">Worth <em>reading.</em></h2>
             <Link href="/articles/" className="section-head__link">All {articles.length} articles →</Link>
           </div>
           <div className="grid grid-2" style={{ alignItems: "start" }}>

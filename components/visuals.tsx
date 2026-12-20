@@ -507,9 +507,258 @@ function Correlation() {
   );
 }
 
+/* ---------- maths series motifs (illustrations; numbers match the worked examples in each article) ---------- */
+
+function PasswordArt() {
+  const rows: [string, string, number][] = [
+    ["8 lowercase", "21 seconds", 1.32], ["8, any character", "7.7 days", 5.82],
+    ["12 lowercase", "110 days", 6.98], ["16 lowercase", "138,000 years", 12.64],
+  ];
+  return (
+    <Canvas label="Illustration: a password field, and how long each password length takes to crack at ten billion guesses a second">
+      <Win x={60} y={40} w={420} h={200} title="LOGIN" shadow={9}>
+        <text x={90} y={102} fontFamily={MONO} fontSize={14} fill={C.ink}>PASSWORD</text>
+        <rect x={90} y={112} width={360} height={52} fill={C.paper} stroke={C.ink} strokeWidth={3} />
+        {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={115 + i * 26} cy={138} r={8} fill={C.ink} />)}
+        <text x={90} y={204} fontFamily={SERIF} fontStyle="italic" fontSize={22} fill="var(--red-ink)">length beats symbols</text>
+      </Win>
+      <Win x={300} y={200} w={440} h={270} title="TIME TO CRACK · 10¹⁰ GUESSES/S" shadow={9}>
+        {rows.map(([k, v, lg], i) => (
+          <g key={k}>
+            <text x={320} y={262 + i * 50} fontFamily={MONO} fontSize={14} fill={C.ink}>{k}</text>
+            <text x={720} y={262 + i * 50} textAnchor="end" fontFamily={SANS} fontWeight={800} fontSize={16} fill={C.ink}>{v}</text>
+            <rect x={320} y={270 + i * 50} width={10 + lg * 30} height={16} fill={i === 3 ? C.blue : C.red} stroke={C.ink} strokeWidth={2} />
+          </g>
+        ))}
+      </Win>
+    </Canvas>
+  );
+}
+
+function DriveArt() {
+  return (
+    <Canvas label="Illustration: a drive labelled 1 TB shows as 931 GB on a computer, because the computer divides by 1,073,741,824">
+      <Win x={60} y={50} w={330} h={290} title="DRIVE LABEL" shadow={9}>
+        <text x={225} y={210} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={110} fill={C.ink}>1 TB</text>
+        <text x={225} y={270} textAnchor="middle" fontFamily={MONO} fontSize={15} fill={C.ink}>10¹² bytes</text>
+      </Win>
+      <Win x={420} y={170} w={320} h={290} title="MY COMPUTER" shadow={9}>
+        <text x={580} y={320} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={92} fill={C.blue}>931 GB</text>
+        <text x={580} y={380} textAnchor="middle" fontFamily={MONO} fontSize={15} fill={C.ink}>÷ 1,073,741,824</text>
+      </Win>
+      <path d="M300 360 C 330 420, 380 430, 410 400" fill="none" stroke={C.red} strokeWidth={5} />
+      <path d="M398 392 L414 398 L404 412" fill="none" stroke={C.red} strokeWidth={5} />
+      <text x={70} y={440} fontFamily={SERIF} fontStyle="italic" fontSize={24} fill="var(--red-ink)">same bytes, different thousand</text>
+    </Canvas>
+  );
+}
+
+function BirthdayArt() {
+  const dates = ["2 JAN", "9 FEB", "14 MAR", "30 APR", "7 MAY", "21 JUN", "3 JUL", "18 JUL", "26 AUG", "1 SEP", "12 SEP", "29 SEP",
+    "4 OCT", "14 MAR", "16 OCT", "27 OCT", "8 NOV", "19 NOV", "23 NOV", "1 DEC", "11 DEC", "24 DEC", "31 DEC"];
+  return (
+    <Canvas label="Illustration: 23 people in a room, two of whom share a birthday; the chance of at least one shared birthday is 50.7 percent">
+      <Win x={60} y={30} w={480} h={440} title="23 PEOPLE · ONE ROOM" shadow={9}>
+        {dates.map((d, i) => {
+          const cx = 112 + (i % 6) * 72, cy = 110 + Math.floor(i / 6) * 90, hit = d === "14 MAR";
+          return (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r={22} fill={hit ? C.red : C.card} stroke={C.ink} strokeWidth={3} />
+              <text x={cx} y={cy + 42} textAnchor="middle" fontFamily={MONO} fontSize={11} fill={hit ? "var(--red-ink)" : C.ink}>{d}</text>
+            </g>
+          );
+        })}
+        <path d="M256 132 C 230 210, 200 260, 202 288" fill="none" stroke={C.red} strokeWidth={3} strokeDasharray="7 6" />
+      </Win>
+      <Win x={500} y={150} w={250} h={210} dark shadow={9}>
+        <text x={625} y={250} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={68} fill={C.paper}>50.7%</text>
+        <text x={625} y={300} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={C.paper}>SHARE A BIRTHDAY</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function MedianArt() {
+  const pay = [50, 50, 50, 50, 50, 50, 50, 50, 50, 1000];
+  const base = 420, k = 0.3;
+  return (
+    <Canvas label="Illustration: nine people earn 50,000 and one earns 1,000,000; the mean is 145,000 while the median is 50,000">
+      <Win x={60} y={30} w={680} h={440} title="MONTHLY PAY · 10 PEOPLE" shadow={9}>
+        {pay.map((p, i) => (
+          <rect key={i} x={130 + i * 55} y={base - p * k} width={36} height={p * k} fill={i === 9 ? C.red : C.blue} stroke={C.ink} strokeWidth={2} />
+        ))}
+        <text x={648} y={110} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={C.ink}>1,000,000</text>
+        <line x1={115} y1={base} x2={705} y2={base} stroke={C.ink} strokeWidth={3} />
+        <line x1={115} y1={base - 145 * k} x2={705} y2={base - 145 * k} stroke={C.red} strokeWidth={3} strokeDasharray="10 7" />
+        <line x1={115} y1={base - 50 * k} x2={705} y2={base - 50 * k} stroke={C.blue} strokeWidth={3} />
+        <rect x={140} y={92} width={26} height={6} fill={C.red} />
+        <text x={176} y={100} fontFamily={MONO} fontSize={15} fill={C.ink}>MEAN 145,000</text>
+        <rect x={140} y={124} width={26} height={6} fill={C.blue} />
+        <text x={176} y={132} fontFamily={MONO} fontSize={15} fill={C.ink}>MEDIAN 50,000</text>
+        <text x={140} y={190} fontFamily={SERIF} fontStyle="italic" fontSize={24} fill="var(--red-ink)">one outlier moves the mean</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function NinesArt() {
+  const rows: [string, string, number][] = [["99%", "7 h 12 min", 432], ["99.9%", "43 min", 43.2], ["99.99%", "4 min 19 s", 4.32], ["99.999%", "26 s", 0.43]];
+  return (
+    <Canvas label="Illustration: allowed downtime in a 30-day month at 99, 99.9, 99.99 and 99.999 percent uptime">
+      <Win x={60} y={30} w={680} h={440} title="ALLOWED DOWNTIME · 30-DAY MONTH" shadow={9}>
+        {rows.map(([p, t, m], i) => (
+          <g key={p}>
+            <text x={100} y={118 + i * 88} fontFamily={SANS} fontWeight={900} fontSize={30} fill={C.ink}>{p}</text>
+            <text x={700} y={118 + i * 88} textAnchor="end" fontFamily={MONO} fontSize={17} fill={C.ink}>{t}</text>
+            <rect x={100} y={132 + i * 88} width={Math.max(5, (m / 432) * 600)} height={22} fill={i === 0 ? C.red : C.blue} stroke={C.ink} strokeWidth={2} />
+          </g>
+        ))}
+      </Win>
+    </Canvas>
+  );
+}
+
+function BayesArt() {
+  return (
+    <Canvas label="Illustration: of 100 alerts from a 99 percent accurate detector, about one is a real attack when attacks are rare">
+      <Win x={60} y={30} w={680} h={440} title="ALERTS FROM A 99% DETECTOR" shadow={9}>
+        {Array.from({ length: 100 }, (_, i) => (
+          <circle key={i} cx={112 + (i % 10) * 34} cy={100 + Math.floor(i / 10) * 34} r={11} fill={i === 63 ? C.red : C.card} stroke={C.ink} strokeWidth={2.5} />
+        ))}
+        <text x={470} y={250} fontFamily={SANS} fontWeight={900} fontSize={96} fill="var(--red-ink)">~1%</text>
+        <text x={474} y={292} fontFamily={MONO} fontSize={15} fill={C.ink}>OF ALERTS ARE REAL</text>
+        <text x={474} y={345} fontFamily={SERIF} fontStyle="italic" fontSize={20} fill={C.ink}>when attacks are</text>
+        <text x={474} y={372} fontFamily={SERIF} fontStyle="italic" fontSize={20} fill={C.ink}>1 in 10,000</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function SimpsonArt() {
+  const rows: [string, string, string, "A" | "B"][] = [["Small stones", "93%", "87%", "A"], ["Large stones", "73%", "69%", "A"], ["All patients", "78%", "83%", "B"]];
+  return (
+    <Canvas label="Illustration: treatment A has a higher success rate for small and large kidney stones, yet treatment B has the higher overall rate">
+      <Win x={60} y={30} w={680} h={440} title="SUCCESS RATES · KIDNEY STONE STUDY" shadow={9}>
+        <text x={430} y={110} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={C.ink}>TREATMENT A</text>
+        <text x={620} y={110} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={C.ink}>TREATMENT B</text>
+        {rows.map(([k, a, b, win], i) => {
+          const y = 185 + i * 90 + (i === 2 ? 20 : 0);
+          return (
+            <g key={k}>
+              <text x={100} y={y} fontFamily={SANS} fontWeight={800} fontSize={24} fill={C.ink}>{k}</text>
+              <text x={430} y={y + 6} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={44} fill={win === "A" ? "var(--red-ink)" : C.ink}>{a}</text>
+              <text x={620} y={y + 6} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={44} fill={win === "B" ? C.blue : C.ink}>{b}</text>
+              <rect x={(win === "A" ? 430 : 620) - 72} y={y - 40} width={144} height={60} fill="none" stroke={win === "A" ? C.red : C.blue} strokeWidth={4} />
+            </g>
+          );
+        })}
+        <line x1={95} y1={335} x2={705} y2={335} stroke={C.ink} strokeWidth={3} />
+      </Win>
+    </Canvas>
+  );
+}
+
+function RsaArt() {
+  return (
+    <Canvas label="Illustration: a tiny RSA key pair; 65 is encrypted to 2790 with the public key and decrypted back to 65 with the private key">
+      <Win x={60} y={40} w={440} h={230} title="PUBLIC KEY · SHARE IT" shadow={9}>
+        <text x={90} y={130} fontFamily={MONO} fontSize={32} fill={C.ink}>n = 3233</text>
+        <text x={90} y={175} fontFamily={MONO} fontSize={32} fill={C.ink}>e = 17</text>
+        <text x={90} y={235} fontFamily={MONO} fontSize={19} fill="var(--red-ink)">65¹⁷ mod 3233 = 2790</text>
+        <circle cx={420} cy={140} r={28} fill="none" stroke={C.blue} strokeWidth={8} />
+        <path d="M420 168 V232 M420 200 H440 M420 222 H436" stroke={C.blue} strokeWidth={8} fill="none" />
+      </Win>
+      <Win x={300} y={250} w={440} h={210} title="PRIVATE KEY · KEEP IT" dark shadow={9}>
+        <text x={330} y={340} fontFamily={MONO} fontSize={32} fill={C.paper}>d = 2753</text>
+        <text x={330} y={385} fontFamily={MONO} fontSize={15} fill={C.paper}>p = 61 · q = 53</text>
+        <text x={330} y={432} fontFamily={MONO} fontSize={19} fill={C.red}>2790²⁷⁵³ mod 3233 = 65</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function SampleArt() {
+  const dots = Array.from({ length: 13 * 13 }, (_, i) => {
+    const c = i % 13, r = Math.floor(i / 13);
+    return { x: 100 + c * 27 + ((r * 7) % 5) * 2, y: 95 + r * 27 + ((c * 3) % 4) * 2, s: (i * 37) % 7 === 0 };
+  });
+  return (
+    <Canvas label="Illustration: a random sample drawn from a large population; with 1,000 people the margin of error is about plus or minus 3.1 percent">
+      <Win x={60} y={30} w={680} h={440} title="A RANDOM SAMPLE OF THE POPULATION" shadow={9}>
+        {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={7} fill={d.s ? C.blue : C.card} stroke={C.ink} strokeWidth={d.s ? 2 : 1.5} />)}
+        <text x={490} y={240} fontFamily={SANS} fontWeight={900} fontSize={76} fill={C.blue}>±3.1%</text>
+        <text x={494} y={282} fontFamily={MONO} fontSize={15} fill={C.ink}>n = 1,000 · 95%</text>
+        <text x={494} y={335} fontFamily={SERIF} fontStyle="italic" fontSize={21} fill="var(--red-ink)">if, and only if,</text>
+        <text x={494} y={362} fontFamily={SERIF} fontStyle="italic" fontSize={21} fill="var(--red-ink)">it is random</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function BinaryArt() {
+  const levels = [16, 8, 4, 2, 1];
+  return (
+    <Canvas label="Illustration: binary search halves a sorted list at every step, so a million names need about 20 checks">
+      <Win x={60} y={50} w={680} h={410} title="SEARCH 1,000,000 SORTED NAMES" shadow={9}>
+        {Array.from({ length: 16 }, (_, i) => (
+          <rect key={i} x={100 + i * 38} y={110} width={32} height={46} fill={i === 10 ? C.red : C.card} stroke={C.ink} strokeWidth={2.5} />
+        ))}
+        {levels.map((n, j) => {
+          const start = j === 0 ? 0 : j === 1 ? 8 : j === 2 ? 8 : j === 3 ? 10 : 10;
+          const x1 = 100 + start * 38, x2 = 100 + (start + n) * 38 - 6, y = 185 + j * 30;
+          return <path key={j} d={`M${x1} ${y - 8} V${y} H${x2} V${y - 8}`} fill="none" stroke={j === 4 ? C.red : C.blue} strokeWidth={4} />;
+        })}
+        <text x={100} y={400} fontFamily={SANS} fontWeight={900} fontSize={46} fill={C.ink}>≈ 20 steps</text>
+        <text x={380} y={396} fontFamily={MONO} fontSize={16} fill={C.ink}>log₂ 1,000,000 = 19.93</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function BenfordArt() {
+  const pct = [30.1, 17.6, 12.5, 9.7, 7.9, 6.7, 5.8, 5.1, 4.6];
+  return (
+    <Canvas label="Illustration: Benford's law, the expected share of each first digit, from 30.1 percent for 1 down to 4.6 percent for 9">
+      <Win x={60} y={30} w={680} h={440} title="FIRST DIGITS · BENFORD'S LAW" shadow={9}>
+        {pct.map((p, i) => (
+          <g key={i}>
+            <rect x={120 + i * 66} y={410 - p * 9} width={44} height={p * 9} fill={i === 0 ? C.red : C.blue} stroke={C.ink} strokeWidth={2} />
+            <text x={142 + i * 66} y={400 - p * 9} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={C.ink}>{p}%</text>
+            <text x={142 + i * 66} y={440} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={20} fill={C.ink}>{i + 1}</text>
+          </g>
+        ))}
+        <line x1={105} y1={410} x2={710} y2={410} stroke={C.ink} strokeWidth={3} />
+        <text x={700} y={110} textAnchor="end" fontFamily={MONO} fontSize={16} fill={C.ink}>P(d) = log₁₀(1 + 1/d)</text>
+      </Win>
+    </Canvas>
+  );
+}
+
+function OtpArt() {
+  return (
+    <Canvas label="Illustration: a six-digit verification code on a phone, and a login that locks after five wrong attempts">
+      <rect x={128} y={58} width={230} height={410} rx={30} fill={C.ink} />
+      <rect x={118} y={48} width={230} height={410} rx={30} fill={C.ink} stroke={C.ink} strokeWidth={4} />
+      <rect x={134} y={84} width={198} height={340} rx={8} fill={C.card} />
+      <text x={233} y={150} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={C.ink}>YOUR CODE</text>
+      <text x={233} y={225} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={46} fill={C.blue}>482 913</text>
+      <text x={233} y={270} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={C.ink}>EXPIRES IN 0:18</text>
+      <rect x={160} y={300} width={146} height={10} fill={C.paper} stroke={C.ink} strokeWidth={2} />
+      <rect x={160} y={300} width={88} height={10} fill={C.red} />
+      <Win x={400} y={120} w={340} h={280} title="VERIFY" shadow={9}>
+        <text x={430} y={215} fontFamily={SANS} fontWeight={900} fontSize={38} fill={C.ink}>1 in 1,000,000</text>
+        <text x={430} y={260} fontFamily={MONO} fontSize={15} fill={C.ink}>ATTEMPTS LEFT</text>
+        {Array.from({ length: 5 }, (_, i) => <rect key={i} x={430 + i * 50} y={280} width={38} height={38} fill={i < 3 ? C.card : C.red} stroke={C.ink} strokeWidth={3} />)}
+        <text x={430} y={370} fontFamily={SERIF} fontStyle="italic" fontSize={20} fill="var(--red-ink)">the limit does the work</text>
+      </Win>
+    </Canvas>
+  );
+}
+
 export type MotifKey =
   | "inbox" | "table" | "network" | "headers" | "bars" | "scatter" | "sql" | "layers"
   | "fallback" | "phases" | "matrix" | "shield" | "tfidf" | "correlation"
+  | "password" | "drive" | "birthday" | "median" | "nines" | "bayes" | "simpson" | "rsa" | "sample" | "binary" | "benford" | "otp"
   // project-specific
   | "churn" | "regression" | "sales" | "dashboard" | "dashboard-light" | "website" | "importance";
 
@@ -528,6 +777,18 @@ export function Motif({ motif }: { motif: MotifKey | string }) {
     case "matrix": return <Matrix />;
     case "tfidf": return <Tfidf />;
     case "correlation": return <Correlation />;
+    case "password": return <PasswordArt />;
+    case "drive": return <DriveArt />;
+    case "birthday": return <BirthdayArt />;
+    case "median": return <MedianArt />;
+    case "nines": return <NinesArt />;
+    case "bayes": return <BayesArt />;
+    case "simpson": return <SimpsonArt />;
+    case "rsa": return <RsaArt />;
+    case "sample": return <SampleArt />;
+    case "binary": return <BinaryArt />;
+    case "benford": return <BenfordArt />;
+    case "otp": return <OtpArt />;
     case "shield": return <Shield />;
     case "dashboard": return <Dashboard />;
     case "dashboard-light": return <Dashboard dark={false} />;

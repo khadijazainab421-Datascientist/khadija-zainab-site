@@ -2,12 +2,11 @@
 title: "Is that message real? Five signs to check before you click"
 headline: "Is that message *real?*"
 description: "A practical checklist for spotting phishing emails and texts: the sender, urgency, small slips, unusual requests and login links, plus one habit that defeats most of them."
-date: 2026-12-19
+date: 2025-03-18
 issue: 3
 section: cybersecurity
 tags: [phishing, security awareness, email security, social engineering]
 featured: true
-homepage: true
 cover: { motif: inbox, accent: red }
 relatedProject: phishing-email-detector
 ---
@@ -30,7 +29,7 @@ The good news is that phishing messages leave clues. Here are the five I check e
 
 Each sign targets a different stage of the attack. The **sender** and **details** are where attackers cut corners, because perfect impersonation costs effort. **Urgency** and **the ask** are the parts they can't remove, because the scam only works if you act quickly and hand something over. That's why urgency combined with a request for credentials is the strongest signal of all.
 
-Machine-learning filters pick up similar patterns. When I trained a [phishing email classifier](/projects/phishing-email-detector/) on 82,486 emails, the model learned from the words in the messages themselves: the vocabulary of urgency, verification and accounts. I explain how in [What a phishing classifier actually learns](/cybersecurity/what-a-phishing-classifier-actually-learns/).
+Machine-learning filters pick up similar patterns. *Added in 2026:* when I later trained a [phishing email classifier](/projects/phishing-email-detector/) on 82,486 emails, the model learned from the words in the messages themselves: the vocabulary of urgency, verification and accounts. I explain how in [What a phishing classifier actually learns](/cybersecurity/what-a-phishing-classifier-actually-learns/).
 
 ## What to do if you've already clicked
 

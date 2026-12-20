@@ -2,7 +2,7 @@
 title: "They rise together. That doesn't mean one causes the other"
 headline: "They rise *together.*"
 description: "Correlation is not causation: why two numbers that move together can both be driven by a hidden third factor, how to tell the difference, and what that means for data science and security dashboards."
-date: 2026-12-20
+date: 2025-04-15
 issue: 4
 section: data-science
 tags: [statistics, correlation, causation, data analysis, eda]
@@ -79,6 +79,6 @@ df.groupby("temp_band", observed=True)[["ice_cream_sales", "sunburn_cases"]].cor
 
 If the correlation is strong overall but weak inside each temperature band, the bands, not the two columns, were carrying the relationship. This is a quick check rather than proof: it only controls for the factor you thought of. That's why step one, asking what else changed, matters most.
 
-For more on reading model output carefully, see [reading regression results honestly](/data-science/reading-regression-results-honestly/).
+Messy categories can fake or hide a pattern too. See [clean data beats clever models](/data-science/clean-data-beats-clever-models/) from Issue 02.
 
 <div class="rule-of-thumb"><span class="mono">Rule of thumb</span><p>Look for the hidden third factor before you act.</p></div>

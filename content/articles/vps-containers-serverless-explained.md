@@ -2,7 +2,7 @@
 title: "VPS, containers or serverless? A plain-language map of where code runs"
 headline: "Where does your code *actually* run?"
 description: "Bare metal, virtual private servers, containers and serverless functions explained by what you manage at each layer, with security responsibilities and when to pick each."
-date: 2026-12-19
+date: 2025-12-16
 issue: 12
 section: technology
 tags: [cloud computing, infrastructure, explainer, security]

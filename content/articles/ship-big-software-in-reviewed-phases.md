@@ -2,11 +2,12 @@
 title: "Ship big software in small, reviewed phases"
 headline: "Big software, *small* phases"
 description: "How work packages, acceptance criteria and written completion reports keep larger projects honest, drawn from building a security scanner and an AI SaaS in planned phases."
-date: 2026-12-19
-issue: 1
+date: 2026-12-15
+issue: 24
 section: technology
 tags: [software delivery, project management, ai-assisted development, explainer]
 featured: true
+homepage: true
 cover: { motif: phases, accent: ink }
 relatedProject: cybershield
 ---

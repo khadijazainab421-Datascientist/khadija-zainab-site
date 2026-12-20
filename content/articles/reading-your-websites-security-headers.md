@@ -2,8 +2,8 @@
 title: "Reading your website's security headers: a plain-language guide"
 headline: "Six headers your website *should* send"
 description: "What HSTS, Content-Security-Policy, X-Content-Type-Options, frame protection, Referrer-Policy and Permissions-Policy do, how to check them in two minutes, and what good values look like."
-date: 2026-12-19
-issue: 10
+date: 2026-02-17
+issue: 14
 section: cybersecurity
 tags: [web security, http headers, hardening, tls, vulnerability management]
 featured: false

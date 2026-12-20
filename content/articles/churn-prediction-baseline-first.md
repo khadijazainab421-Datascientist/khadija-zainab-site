@@ -2,8 +2,8 @@
 title: "Baseline first: what 80% accuracy really means for churn prediction"
 headline: "80% accurate. *Compared with what?*"
 description: "A walkthrough of my Telco churn model: why the 73.5% 'nobody leaves' baseline matters, what the confusion matrix shows, and which patterns in the data explain churn before any model does."
-date: 2026-12-19
-issue: 6
+date: 2026-08-18
+issue: 20
 section: data-science
 tags: [machine learning, logistic regression, model evaluation, scikit-learn, case study]
 featured: true

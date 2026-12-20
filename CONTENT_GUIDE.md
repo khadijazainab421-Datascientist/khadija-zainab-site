@@ -94,7 +94,7 @@ relatedProject: network-intrusion-detection  # optional, a file name in content/
 ```
 
 Cover illustrations (`motif`): `inbox`, `tfidf`, `table`, `network`, `headers`,
-`bars`, `scatter`, `sql`, `layers`, `fallback`, `phases`, `matrix`, `shield`, `correlation`.
+`bars`, `scatter`, `sql`, `layers`, `fallback`, `phases`, `matrix`, `shield`, `correlation`, `password`, `drive`, `birthday`, `median`, `nines`, `bayes`, `simpson`, `rsa`, `sample`, `binary`, `benford`, `otp`.
 Accents: `blue`, `red`, `ink`.
 
 **Quote any value that contains a colon followed by a space**, for example

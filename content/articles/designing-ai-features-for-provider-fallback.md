@@ -2,8 +2,8 @@
 title: "Designing AI features that fail gracefully: provider fallback explained"
 headline: "AI features that fail *gracefully*"
 description: "Why an AI feature shouldn't depend on a single model provider, and how a fallback chain with pause-and-resume keeps an app working through rate limits, outages and missing keys."
-date: 2026-12-19
-issue: 9
+date: 2026-11-24
+issue: 23
 section: technology
 tags: [artificial intelligence, software architecture, reliability, explainer]
 featured: true

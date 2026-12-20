@@ -2,8 +2,8 @@
 title: "When 100% accuracy is a warning sign: lessons from a DrDoS detector"
 headline: "When **100%** accuracy is a warning sign"
 description: "My random-forest intrusion detector classified every test flow correctly. Here's why that result says more about the dataset than the model, and how to validate a security model properly."
-date: 2026-12-19
-issue: 5
+date: 2026-07-14
+issue: 19
 section: cybersecurity
 tags: [intrusion detection, machine learning, network security, model validation, ddos]
 featured: true

@@ -2,8 +2,8 @@
 title: "Five SQL queries every analyst writes in their first week"
 headline: "Five queries every analyst writes in *week one*"
 description: "Counting, totalling, ranking, grouping and checking: the five SQL patterns behind most business questions, shown on a 28,989-order sales table."
-date: 2026-12-19
-issue: 8
+date: 2026-06-30
+issue: 18
 section: data-science
 tags: [sql, sqlite, data analysis, tutorial]
 featured: false
