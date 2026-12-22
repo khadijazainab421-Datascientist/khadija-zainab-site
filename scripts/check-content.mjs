@@ -15,7 +15,7 @@ const warn = [];
 const SECTIONS = ["cybersecurity", "data-science", "technology"];
 const CATEGORIES = ["cybersecurity", "machine-learning", "data-science", "business-intelligence", "ai", "web-development", "automation"];
 const STATUSES = ["completed", "in-progress", "learning", "experiment"];
-const MOTIFS = ["tfidf", "inbox", "table", "network", "headers", "bars", "scatter", "sql", "layers", "fallback", "phases", "matrix", "shield", "correlation", "password", "drive", "birthday", "median", "nines", "bayes", "simpson", "rsa", "sample", "binary", "benford", "otp", "wifi", "pvalue", "backup"];
+const MOTIFS = ["tfidf", "inbox", "table", "network", "headers", "bars", "scatter", "sql", "layers", "fallback", "phases", "matrix", "shield", "correlation", "password", "drive", "birthday", "median", "nines", "bayes", "simpson", "rsa", "sample", "binary", "benford", "otp", "anon", "entropy", "typo", "inject"];
 
 const read = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).map((f) => [f, path.join(dir, f)]) : [];
 const articles = [], projects = [];

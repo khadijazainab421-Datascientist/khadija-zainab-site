@@ -59,7 +59,7 @@ collections:
           - label: Illustration
             name: motif
             widget: select
-            options: [inbox, tfidf, table, network, headers, bars, scatter, sql, layers, fallback, phases, matrix, shield, correlation, password, drive, birthday, median, nines, bayes, simpson, rsa, sample, binary, benford, otp, wifi, pvalue, backup]
+            options: [inbox, tfidf, table, network, headers, bars, scatter, sql, layers, fallback, phases, matrix, shield, correlation, password, drive, birthday, median, nines, bayes, simpson, rsa, sample, binary, benford, otp, anon, entropy, typo, inject]
             default: layers
           - { label: Accent colour, name: accent, widget: select, options: [blue, red, ink], default: blue }
       - { label: Cover image (replaces the illustration), name: coverImage, widget: image, required: false }

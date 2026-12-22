@@ -69,7 +69,7 @@ export const SECTION_IDS = Object.keys(SECTIONS) as SectionId[];
 export type CoverMotif =
   | "inbox" | "table" | "network" | "headers" | "bars" | "scatter"
   | "sql" | "layers" | "fallback" | "phases" | "matrix" | "shield" | "tfidf" | "correlation"
-  | "password" | "drive" | "birthday" | "median" | "nines" | "bayes" | "simpson" | "rsa" | "sample" | "binary" | "benford" | "otp" | "wifi" | "pvalue" | "backup";
+  | "password" | "drive" | "birthday" | "median" | "nines" | "bayes" | "simpson" | "rsa" | "sample" | "binary" | "benford" | "otp" | "anon" | "entropy" | "typo" | "inject";
 
 export interface ArticleMeta {
   slug: string;
