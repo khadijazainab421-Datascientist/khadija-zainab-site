@@ -579,23 +579,32 @@ function BirthdayArt() {
 }
 
 function MedianArt() {
-  const pay = [50, 50, 50, 50, 50, 50, 50, 50, 50, 1000];
-  const base = 420, k = 0.3;
+  // Delivery times for 10 orders (The In-Between, Issue 06): three at 1 day, five at 2, one at 3, one at 9.
+  const days = [1, 1, 1, 2, 2, 2, 2, 2, 3, 9];
+  const x = (d: number) => 130 + d * 56, base = 400;
+  const seen: Record<number, number> = {};
   return (
-    <Canvas label="Illustration: nine people earn 50,000 and one earns 1,000,000; the mean is 145,000 while the median is 50,000">
-      <Win x={60} y={30} w={680} h={440} title="MONTHLY PAY · 10 PEOPLE" shadow={9}>
-        {pay.map((p, i) => (
-          <rect key={i} x={130 + i * 55} y={base - p * k} width={36} height={p * k} fill={i === 9 ? C.red : C.blue} stroke={C.ink} strokeWidth={2} />
+    <Canvas label="Illustration: delivery times for ten orders; most took one to three days, one took nine. The average is 2.5 days and the median 2 days">
+      <Win x={60} y={30} w={680} h={440} title="DELIVERY TIME · 10 ORDERS" shadow={9}>
+        <line x1={x(2.5)} y1={110} x2={x(2.5)} y2={base} stroke={C.ink} strokeWidth={3} strokeDasharray="8 6" />
+        <line x1={x(2)} y1={110} x2={x(2)} y2={base} stroke={C.blue} strokeWidth={3} strokeDasharray="8 6" />
+        {days.map((d, i) => {
+          const k = (seen[d] = (seen[d] ?? 0) + 1);
+          return <circle key={i} cx={x(d)} cy={base - 22 - (k - 1) * 40} r={18} fill={d === 9 ? C.red : C.blue} stroke={C.ink} strokeWidth={3} />;
+        })}
+        <line x1={x(0)} y1={base} x2={x(10)} y2={base} stroke={C.ink} strokeWidth={3} />
+        {[0, 2, 4, 6, 8, 10].map((t) => (
+          <g key={t}>
+            <line x1={x(t)} y1={base} x2={x(t)} y2={base + 10} stroke={C.ink} strokeWidth={3} />
+            <text x={x(t)} y={base + 32} textAnchor="middle" fontFamily={MONO} fontSize={15} fill={C.ink}>{t}</text>
+          </g>
         ))}
-        <text x={648} y={110} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={C.ink}>1,000,000</text>
-        <line x1={115} y1={base} x2={705} y2={base} stroke={C.ink} strokeWidth={3} />
-        <line x1={115} y1={base - 145 * k} x2={705} y2={base - 145 * k} stroke={C.red} strokeWidth={3} strokeDasharray="10 7" />
-        <line x1={115} y1={base - 50 * k} x2={705} y2={base - 50 * k} stroke={C.blue} strokeWidth={3} />
-        <rect x={140} y={92} width={26} height={6} fill={C.red} />
-        <text x={176} y={100} fontFamily={MONO} fontSize={15} fill={C.ink}>MEAN 145,000</text>
-        <rect x={140} y={124} width={26} height={6} fill={C.blue} />
-        <text x={176} y={132} fontFamily={MONO} fontSize={15} fill={C.ink}>MEDIAN 50,000</text>
-        <text x={140} y={190} fontFamily={SERIF} fontStyle="italic" fontSize={24} fill="var(--red-ink)">one outlier moves the mean</text>
+        <rect x={380} y={110} width={26} height={6} fill={C.ink} />
+        <text x={416} y={118} fontFamily={SANS} fontWeight={800} fontSize={20} fill={C.ink}>average: 2.5 days</text>
+        <rect x={380} y={144} width={26} height={6} fill={C.blue} />
+        <text x={416} y={152} fontFamily={SANS} fontWeight={800} fontSize={20} fill={C.blue}>median: 2 days</text>
+        <text x={x(9)} y={298} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={19} fill="var(--red-ink)">one customer</text>
+        <text x={x(9)} y={324} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontWeight={700} fontSize={22} fill="var(--red-ink)">waited 9 days</text>
       </Win>
     </Canvas>
   );

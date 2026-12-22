@@ -2,8 +2,8 @@
 title: "The birthday paradox: why 23 people are enough, and what it means for hashes"
 headline: "23 people, *one* shared birthday."
 description: "In a room of 23 people there's a 50.7% chance that two share a birthday. The same maths explains why hash collisions and short IDs clash far sooner than intuition suggests."
-date: 2025-06-17
-issue: 6
+date: 2025-07-15
+issue: 7
 section: cybersecurity
 tags: [probability, maths, hashing, cryptography, collisions]
 featured: true

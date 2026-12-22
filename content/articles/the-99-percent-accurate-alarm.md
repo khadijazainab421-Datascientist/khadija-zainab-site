@@ -1,7 +1,7 @@
 ---
 title: "The 99% accurate alarm that's wrong 99% of the time"
 headline: "A *99%* detector, mostly wrong."
-description: "When attacks are rare, even a very accurate detector produces mostly false alarms. Work through the base-rate maths with a confusion matrix and Bayes' theorem, and see what actually reduces alert fatigue."
+description: "When attacks are rare, even a very accurate detector produces mostly false alarms. The base-rate maths with a confusion matrix and Bayes' theorem, and what reduces alert fatigue."
 date: 2025-09-16
 issue: 9
 section: cybersecurity
