@@ -2,12 +2,12 @@
 title: "Prompt injection: when the text an AI reads gives it orders"
 headline: "When the *data* gives the orders."
 description: "AI assistants follow plain-language instructions, including ones hidden in the pages, emails and files they read. How prompt injection works, why it is hard to fix, and how to build safely."
-date: 2027-04-13
+date: 2026-12-19
 issue: 28
 section: technology
 tags: [ai, llm, prompt injection, security, software design]
+homepage: true
 featured: true
-draft: true
 cover: { motif: inject, accent: ink }
 ---
 
@@ -41,7 +41,7 @@ The natural fix is a filter that blocks instructions hidden in data. The trouble
 
 <div class="formula">P(at least one gets through in 100 tries) = 1 − 0.99¹⁰⁰ ≈ <b>63%</b></div>
 
-The same maths as the six-digit code in [Issue 17](/cybersecurity/six-digit-codes-and-rate-limits/): a defence that works "almost always" fails against someone who can keep trying. So filters help, but the system has to stay safe even when one fails.
+The same maths as the six-digit code in [Issue 19](/cybersecurity/six-digit-codes-and-rate-limits/): a defence that works "almost always" fails against someone who can keep trying. So filters help, but the system has to stay safe even when one fails.
 
 ## Building more safely
 
@@ -53,6 +53,6 @@ The same maths as the six-digit code in [Issue 17](/cybersecurity/six-digit-code
 <li><div><b>Log and review</b>Record what the AI read and what it did, so unusual actions can be spotted and traced.</div></li>
 </ol>
 
-These are the same principles that make any system safer, from the reviewed phases in [Issue 24](/technology/ship-big-software-in-reviewed-phases/) to the fallback design in [Issue 23](/technology/designing-ai-features-for-provider-fallback/): limit what each part can do, and check the parts you can't fully trust.
+These are the same principles that make any system safer, from the reviewed phases in [Issue 27](/technology/ship-big-software-in-reviewed-phases/) to the fallback design in [Issue 26](/technology/designing-ai-features-for-provider-fallback/): limit what each part can do, and check the parts you can't fully trust.
 
 <div class="rule-of-thumb"><span class="mono">Rule of thumb</span><p>Anything an AI reads might be an instruction. Limit what it can do.</p></div>

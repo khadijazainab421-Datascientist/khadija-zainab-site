@@ -3,7 +3,7 @@ title: "Find one name among a million in 20 steps: binary search and Big O"
 headline: "A million names, *20 steps.*"
 description: "Linear search vs binary search, why log₂ of a million is about 20, and how Big O notation predicts whether code that's fast today will still be fast with a hundred times more data."
 date: 2026-03-17
-issue: 15
+issue: 16
 section: technology
 tags: [algorithms, big o, maths, python, databases]
 featured: false

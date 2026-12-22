@@ -2,12 +2,11 @@
 title: "290 ways to fake a brand: counting look-alike domains"
 headline: "290 ways to *fake* a name."
 description: "Every one-letter typo of a domain is a possible phishing site. Count them with simple combinatorics, see how look-alike Unicode letters add more, and learn how brands protect themselves."
-date: 2027-03-16
-issue: 27
+date: 2026-09-29
+issue: 24
 section: cybersecurity
 tags: [phishing, domains, typosquatting, maths, brand protection]
 featured: false
-draft: true
 cover: { motif: typo, accent: red }
 ---
 

@@ -6,8 +6,8 @@ date: 2025-04-15
 issue: 4
 section: data-science
 tags: [statistics, correlation, causation, data analysis, eda]
-featured: true
 homepage: true
+featured: true
 cover: { motif: correlation, accent: blue }
 ---
 

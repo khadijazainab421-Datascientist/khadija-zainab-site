@@ -3,7 +3,7 @@ title: "What a phishing classifier actually learns"
 headline: "What a phishing classifier *actually* learns"
 description: "Inside a TF-IDF and logistic-regression phishing detector trained on 82,486 emails: how text becomes numbers, what 98% accuracy means, and why precision and recall matter more."
 date: 2026-09-15
-issue: 21
+issue: 23
 section: cybersecurity
 tags: [phishing, machine learning, nlp, scikit-learn, email security]
 featured: true

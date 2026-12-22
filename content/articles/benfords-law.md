@@ -3,7 +3,7 @@ title: "Benford's law: why 1 is the most common first digit, and how auditors us
 headline: "Why *1* comes first."
 description: "In many real datasets about 30% of numbers start with 1 and fewer than 5% start with 9. The maths of Benford's law, a pandas check you can run, and why a mismatch is a question, not proof of fraud."
 date: 2026-04-14
-issue: 16
+issue: 17
 section: data-science
 tags: [benfords law, fraud detection, maths, pandas, statistics]
 featured: true

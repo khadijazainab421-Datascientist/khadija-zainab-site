@@ -2,12 +2,11 @@
 title: "\"Anonymous\" data isn't: how three harmless facts can identify you"
 headline: "Three harmless facts, *one person.*"
 description: "Removing names doesn't make data anonymous. The maths of why birth date, area and gender single most people out, what a CNIC number reveals, and how k-anonymity and differential privacy help."
-date: 2027-01-12
-issue: 25
+date: 2026-02-03
+issue: 14
 section: data-science
 tags: [privacy, anonymisation, differential privacy, maths, data ethics]
 featured: true
-draft: true
 cover: { motif: anon, accent: blue }
 ---
 
