@@ -1,7 +1,7 @@
 ---
 title: "Why a six-digit 2FA code is enough, and the one thing that makes it so"
 headline: "Six digits, *one in a million.*"
-description: "A six-digit verification code has a million possibilities. The probability maths of guessing it, with and without attempt limits, how time-based codes work, and the attacks that skip guessing altogether."
+description: "A six-digit code has a million possibilities. The odds of guessing it with and without attempt limits, how time-based codes work, and the attacks that skip guessing."
 date: 2026-05-12
 issue: 17
 section: cybersecurity

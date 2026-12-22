@@ -85,7 +85,7 @@ section: cybersecurity       # cybersecurity | data-science | technology
 tags: [intrusion detection, machine learning]
 featured: true               # shown first on section pages and the archive
 homepage: true               # one of the two articles on the homepage (unmark the old one)
-draft: false                 # true = hidden from the live site
+draft: false                 # true = hidden from the live site (used to schedule: the 2027 issues wait as drafts until their month)
 cover: { motif: network, accent: red }
 coverImage: /images/uploads/my-cover.png   # optional, replaces the illustration
 coverAlt: "Description of the image"
@@ -94,7 +94,7 @@ relatedProject: network-intrusion-detection  # optional, a file name in content/
 ```
 
 Cover illustrations (`motif`): `inbox`, `tfidf`, `table`, `network`, `headers`,
-`bars`, `scatter`, `sql`, `layers`, `fallback`, `phases`, `matrix`, `shield`, `correlation`, `password`, `drive`, `birthday`, `median`, `nines`, `bayes`, `simpson`, `rsa`, `sample`, `binary`, `benford`, `otp`.
+`bars`, `scatter`, `sql`, `layers`, `fallback`, `phases`, `matrix`, `shield`, `correlation`, `password`, `drive`, `birthday`, `median`, `nines`, `bayes`, `simpson`, `rsa`, `sample`, `binary`, `benford`, `otp`, `wifi`, `pvalue`, `backup`.
 Accents: `blue`, `red`, `ink`.
 
 **Quote any value that contains a colon followed by a space**, for example
