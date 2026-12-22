@@ -863,3 +863,16 @@ main { display: block; }
 .stamp__kind { margin-bottom: 1.6rem; }
 .stamp .body-serif { margin: .3rem 0 0; color: inherit; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { .stamp, .hobby { transform: none !important; } }
+
+/* Articles page: category tiles and per-section groups */
+.cat-tile { display: grid; gap: .5rem; align-content: start; padding: 1.2rem 1.3rem 1.3rem; border: 3px solid var(--ink); background: var(--card); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--ink); border-top-width: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+.cat-tile--red { border-top-color: var(--red); }
+.cat-tile--blue { border-top-color: var(--blue); }
+.cat-tile--ink { border-top-color: var(--ink); }
+.cat-tile .mono { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cat-tile b { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.03em; line-height: 1.05; }
+.cat-tile__lede { font-family: var(--f-serif); font-size: 1rem; color: var(--ink-2); }
+.cat-tile:hover, .cat-tile:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.cat-section { scroll-margin-top: 5rem; }
+.cat-section--alt { background: var(--paper-2); }
+@media (prefers-reduced-motion: reduce) { .cat-tile { transition: none; } .cat-tile:hover { transform: none; } }
